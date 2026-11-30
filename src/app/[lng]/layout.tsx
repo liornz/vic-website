@@ -54,7 +54,7 @@ export default async function RootLayout({ children, params }: RootLayoutProps) 
     return (
         <html lang={lng} dir={dir(lng)}>
             <body className={lato.className}>
-                <SerwistProvider swUrl="/sw.js" disable={process.env.NODE_ENV === 'development'}>
+                <SerwistProvider>
                 <CookiesProviderWrapper>
                     <SideDrawer lng={lng} categoriesData={categoriesData} drawerWidth={drawerWidth}>
                         {children}
