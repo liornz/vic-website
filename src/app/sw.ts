@@ -75,6 +75,11 @@ const runtimeCaching: RuntimeCaching[] = [
     handler: new NetworkFirst({ cacheName: 'apis', networkTimeoutSeconds: 10, plugins: [expiration(16, DAY)] }),
   },
   {
+    // HTML documents get their own cache so RSC prefetches (in `others`) can't evict them.
+    matcher: ({ request, sameOrigin }) => sameOrigin && request.destination === 'document',
+    handler: new NetworkFirst({ cacheName: 'pages', networkTimeoutSeconds: 10, plugins: [expiration(32, DAY)] }),
+  },
+  {
     matcher: ({ url, sameOrigin }) => sameOrigin && !url.pathname.startsWith('/api/'),
     handler: new NetworkFirst({ cacheName: 'others', networkTimeoutSeconds: 10, plugins: [expiration(32, DAY)] }),
   },

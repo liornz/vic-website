@@ -12,6 +12,7 @@ export async function generateStaticParams() {
 import Footer from '@/components/footer/footer';
 import SideDrawer from '@/components/layout/sideDrawer';
 import CookiesProviderWrapper from '@/components/providers/cookies-provider';
+import { SerwistProvider } from '@/components/providers/serwist-provider';
 import { getAllCategoriesData } from '@/utils/data-utils';
 import { ToastContainer } from 'react-toastify';
 import 'react-toastify/dist/ReactToastify.css';
@@ -53,6 +54,7 @@ export default async function RootLayout({ children, params }: RootLayoutProps) 
     return (
         <html lang={lng} dir={dir(lng)}>
             <body className={lato.className}>
+                <SerwistProvider swUrl="/sw.js" disable={process.env.NODE_ENV === 'development'}>
                 <CookiesProviderWrapper>
                     <SideDrawer lng={lng} categoriesData={categoriesData} drawerWidth={drawerWidth}>
                         {children}
@@ -60,6 +62,7 @@ export default async function RootLayout({ children, params }: RootLayoutProps) 
                     <Footer drawerWidth={drawerWidth} lng={lng} />
                     <ToastContainer />
                 </CookiesProviderWrapper>
+                </SerwistProvider>
                 <SpeedInsights />
             </body>
         </html>

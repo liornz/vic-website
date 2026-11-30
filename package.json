@@ -4,8 +4,8 @@
   "private": true,
   "packageManager": "pnpm@11.1.1",
   "scripts": {
-    "dev": "next dev --webpack",
-    "build": "next build --webpack",
+    "dev": "next dev",
+    "build": "next build && serwist build",
     "start": "next start",
     "lint": "next lint"
   },
@@ -40,6 +40,7 @@
     "zod": "^4.1.12"
   },
   "devDependencies": {
+    "@serwist/cli": "^9.6.0",
     "@types/node": "^24.9.1",
     "@types/react": "^19.2.2",
     "@types/react-dom": "^19.2.2",
@@ -47,6 +48,7 @@
     "autoprefixer": "^10.4.21",
     "baseline-browser-mapping": "^2.10.37",
     "caniuse-lite": "1.0.30001799",
+    "esbuild": "^0.27.7",
     "eslint": "^9.38.0",
     "eslint-config-next": "16.0.0",
     "postcss": "^8.5.6",
