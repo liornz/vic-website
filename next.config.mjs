@@ -1,24 +1,23 @@
-import withPlaiceholder from "@plaiceholder/next";
-import runtimeCaching from './cache.js';
-import pwa from 'next-pwa';
+import withPlaiceholder from '@plaiceholder/next';
+import withSerwistInit from '@serwist/next';
 
-const withPWA = pwa({
-  dest: 'public',
-  runtimeCaching,
-  dynamicStartUrl: false,
-  buildExcludes: [/middleware-manifest.json$/],
+const revision = process.env.VERCEL_GIT_COMMIT_SHA ?? crypto.randomUUID();
+
+const withSerwist = withSerwistInit({
+  swSrc: 'src/app/sw.ts',
+  swDest: 'public/sw.js',
+  // Only precache small static assets from /public; artwork images/videos use runtime caching.
+  globPublicPatterns: ['images/icons/**/*', 'images/logo/**/*'],
+  additionalPrecacheEntries: [
+    { url: '/en/offline', revision },
+    { url: '/es/offline', revision },
+  ],
   disable: process.env.NODE_ENV === 'development',
 });
- 
+
 /**
  * @type {import('next').NextConfig}
  */
-const config = {
-  // Your Next.js config.
-  // Force webpack for PWA compatibility
-  webpack: (config, { isServer }) => {
-    return config;
-  },
-};
- 
-export default withPWA(withPlaiceholder(config));
+const config = {};
+
+export default withSerwist(withPlaiceholder(config));
