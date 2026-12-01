@@ -88,7 +88,6 @@ const SingleDestinationPage: React.FC<Props> = async (props) => {
         prevImageProps={prevImageProps}
         nextImageProps={nextImageProps}
         imageName={imageName}
-        category={category}
         lng={lng}
       />
     </>
