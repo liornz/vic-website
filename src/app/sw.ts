@@ -1,5 +1,6 @@
 import type { PrecacheEntry, RuntimeCaching, SerwistGlobalConfig } from 'serwist';
 import {
+  CacheableResponsePlugin,
   CacheFirst,
   ExpirationPlugin,
   NetworkFirst,
@@ -20,6 +21,15 @@ const DAY = 24 * 60 * 60;
 
 const expiration = (maxEntries: number, maxAgeSeconds: number) =>
   new ExpirationPlugin({ maxEntries, maxAgeSeconds });
+
+// Media is requested in byte ranges (206), which caches can't store. Fetch the whole file
+// instead so it gets cached (200); RangeRequestsPlugin then serves ranges from the cache.
+const mediaPlugins = (maxEntries: number) => [
+  { requestWillFetch: async ({ request }: { request: Request }) => new Request(request.url, { credentials: request.credentials }) },
+  new CacheableResponsePlugin({ statuses: [200] }),
+  new RangeRequestsPlugin(),
+  expiration(maxEntries, DAY),
+];
 
 // Ported from the former next-pwa `cache.js` runtime caching rules.
 const runtimeCaching: RuntimeCaching[] = [
@@ -47,14 +57,14 @@ const runtimeCaching: RuntimeCaching[] = [
     matcher: /\.(?:mp3|wav|ogg)$/i,
     handler: new CacheFirst({
       cacheName: 'static-audio-assets',
-      plugins: [expiration(32, DAY), new RangeRequestsPlugin()],
+      plugins: mediaPlugins(32),
     }),
   },
   {
     matcher: /\.(?:mp4)$/i,
     handler: new CacheFirst({
       cacheName: 'static-video-assets',
-      plugins: [expiration(32, DAY), new RangeRequestsPlugin()],
+      plugins: mediaPlugins(32),
     }),
   },
   {
