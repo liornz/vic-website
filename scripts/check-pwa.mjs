@@ -135,6 +135,12 @@ async function main() {
     await sleep(2000);
     const keys = await page.evaluate(`caches.keys()`);
     check('runtime caches populated', ['pages', 'others', 'next-image'].every((k) => keys.includes(k)), keys.join(', '));
+    // RSC prefetches overflow `others`; expiry must actually remove them (Vary headers).
+    const othersCount = await waitFor(
+      () => page.evaluate(`caches.open('others').then(c => c.keys()).then(k => k.length <= 32 && k.length)`),
+      10000,
+    );
+    check('others cache trimmed to maxEntries (32)', !!othersCount, `${othersCount || 'over limit'}`);
 
     // ---- Offline (server stopped) ----
     stopServer(server);
