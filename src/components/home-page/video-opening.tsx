@@ -1,9 +1,7 @@
 import styles from './video-opening.module.scss';
 
-interface Props {}
 
-const VideoOpening: React.FC<Props> = (props) => {
-  const {} = props;
+const VideoOpening: React.FC = () => {
   return (
     <div className={styles.video_container}>
       <video

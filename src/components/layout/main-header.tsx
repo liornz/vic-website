@@ -28,7 +28,7 @@ const MainHeader: React.FC<Props> = ({ lng }) => {
     setShowMobileMenu((prevState) => !prevState);
   }
 
-  let output = isMobile ? (
+  const output = isMobile ? (
     <header>
       <div className={styles.header_mobile}>
         <div className={styles.toolbar_mobile}>

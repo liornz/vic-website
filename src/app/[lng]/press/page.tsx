@@ -1,7 +1,6 @@
 import Press from "@/components/press-page/press";
 import { Metadata } from "next";
 
-interface Props {}
 
 export const metadata: Metadata = {
 	title: 'Victor Alaluf - Press Page',
@@ -9,8 +8,7 @@ export const metadata: Metadata = {
 	'Artwork Portfolio of Victor Alaluf - Press Articles Page',
 }
 
-const PressPage: React.FC<Props> = (props) => {
-  const {} = props;
+const PressPage: React.FC = () => {
   return <Press />;
 };
 

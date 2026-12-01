@@ -4,7 +4,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import ReactMarkdown from "react-markdown";
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import styles from "./artwork.module.scss";
 import { artwork } from "../../../types/types";
 import { AiOutlineLeft } from "react-icons/ai";
@@ -81,25 +81,25 @@ const Artwork: React.FC<Props> = (props) => {
     setImagePreview(false);
   };
 
-  let xDown: number | null = null;
-  let yDown: number | null = null;
+  // Swipe start point; a ref so a re-render between touchstart and touchmove keeps it.
+  const touchStart = useRef<{ x: number; y: number } | null>(null);
 
   function handleTouchStart(evt: React.TouchEvent<HTMLDivElement>) {
     const firstTouch = evt.touches[0];
-    xDown = firstTouch.clientX;
-    yDown = firstTouch.clientY;
+    touchStart.current = { x: firstTouch.clientX, y: firstTouch.clientY };
   }
 
   function handleTouchMove(evt: React.TouchEvent<HTMLDivElement>) {
-    if (!xDown || !yDown) {
+    const start = touchStart.current;
+    if (!start) {
       return;
     }
 
     const xUp = evt.touches[0].clientX;
     const yUp = evt.touches[0].clientY;
 
-    const xDiff = xDown - xUp;
-    const yDiff = yDown - yUp;
+    const xDiff = start.x - xUp;
+    const yDiff = start.y - yUp;
 
     if (Math.abs(xDiff) > Math.abs(yDiff)) {
       if (xDiff > 0) {
@@ -116,8 +116,7 @@ const Artwork: React.FC<Props> = (props) => {
       //   /* up swipe */
       // }
     }
-    xDown = null;
-    yDown = null;
+    touchStart.current = null;
   }
 
   const artworkData = (

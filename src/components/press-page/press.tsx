@@ -1,10 +1,8 @@
 import { convertUrl } from '@/utils/url-utils';
 import styles from './press.module.scss';
 import Link from 'next/link';
-interface Props {}
 
-const Press: React.FC<Props> = (props) => {
-  const {} = props;
+const Press: React.FC = () => {
   return (
     <div className={styles.main}>
       <h1 className={styles.header}>German</h1>

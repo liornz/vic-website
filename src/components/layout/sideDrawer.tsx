@@ -19,14 +19,11 @@ import ColorLensIcon from '@mui/icons-material/ColorLens';
 import ExploreIcon from '@mui/icons-material/Explore';
 import ContactMailIcon from '@mui/icons-material/ContactMail';
 import NewspaperIcon from '@mui/icons-material/Newspaper';
-import LanguageIcon from '@mui/icons-material/Language';
 import Toolbar from '@mui/material/Toolbar';
 import Logo from './logo';
 import Link from 'next/link';
-import { Trans } from 'react-i18next/TransWithoutContext';
 import { useTranslation } from '../../app/i18n/client';
 import { usePathname } from 'next/navigation';
-import { relative } from 'path';
 
 interface Props {
   children: React.ReactNode;
@@ -50,6 +47,8 @@ export default function SideDrawer(props: Props) {
   };
 
   React.useEffect(() => {
+    // Close the mobile drawer after any navigation, incl. back/forward.
+    // eslint-disable-next-line react-hooks/set-state-in-effect
     handleDrawerClose();
   }, [pathname]);
 
