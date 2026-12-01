@@ -5,8 +5,9 @@ const sgMail = require('@sendgrid/mail');
 sgMail.setApiKey(process.env.SENDGRID_API_KEY);
 
 const TO = 'vicalaluf@gmail.com';
-// Must stay a sender verified in SendGrid.
-const FROM = 'info@sinfronteras-travelblog.com';
+// victoralaluf.com must be authenticated in SendGrid (Sender Authentication → domain,
+// CNAMEs in Vercel DNS), or Gmail rejects the mail. No mailbox: replies go to replyTo.
+const FROM = { email: 'noreply@victoralaluf.com', name: 'Victor Alaluf Art website' };
 
 const schema = z.object({
   email: z.email().max(254),
