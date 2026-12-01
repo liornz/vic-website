@@ -1,4 +1,5 @@
-import { getCategoryFileNames, getFileData, getFileNamesPerCategory } from '../../../../../utils/data-utils';
+import { artworkExists, getCategoryFileNames, getFileData, getFileNamesPerCategory } from '../../../../../utils/data-utils';
+import { notFound } from 'next/navigation';
 import { getAdjacentImageIndices } from '../../../../../utils/artwork-carousel';
 import React from 'react';
 import { getPlaiceholder } from 'plaiceholder';
@@ -31,6 +32,7 @@ interface Props {
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { category, artwork, lng } = await params;
+  if (!artworkExists(category, lng, artwork[0])) notFound();
   const fileData = getFileData(category, lng, artwork[0]);
 
   return {
@@ -43,6 +45,7 @@ const SingleDestinationPage: React.FC<Props> = async (props) => {
   const { lng, category, artwork } = await props.params;
 
   const [artworkIdentifier, imageName] = artwork;
+  if (!artworkExists(category, lng, artworkIdentifier)) notFound();
 
   const fileData = getFileData(category, lng, artworkIdentifier);
   const imagesArray = fileData.images.split('/');
@@ -64,6 +67,7 @@ const SingleDestinationPage: React.FC<Props> = async (props) => {
   const imageIndex = imagesArray.findIndex(
     (image) => image.replace(/\.jpg$|\.png$|\.jfif$/, '') === imageName
   );
+  if (imageIndex === -1) notFound();
 
   const { prev: prevIndex, next: nextIndex } = getAdjacentImageIndices(
     imageIndex,

@@ -111,3 +111,15 @@ export function getArtworksPerCategory(category: string, locale: string) {
   return filesData;
 }
 
+
+// URL params are user input: only accept slugs that exist on disk (unknown → 404, not a crash).
+export function categoryExists(category: string, locale: string) {
+  return getCategoryFileNames(locale).some((fileName) => fileName.replace(/\.md$/, '') === category);
+}
+
+export function artworkExists(category: string, locale: string, artwork: string) {
+  return (
+    categoryExists(category, locale) &&
+    getFileNamesPerCategory(category, locale).some((fileName) => fileName.replace(/\.md$/, '') === artwork)
+  );
+}

@@ -1,4 +1,7 @@
 {
   "title": "Something went wrong...",
-  "sub": "We can't find the page you are looking for. Go back home!"
+  "sub": "We can't find the page you are looking for. Go back home!",
+  "notFoundTitle": "Page not found",
+  "notFoundSub": "We can't find the page you are looking for.",
+  "home": "Back to home"
 }
