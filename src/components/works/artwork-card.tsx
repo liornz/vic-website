@@ -1,6 +1,5 @@
 import Image from "next/image";
 import Link from "next/link";
-// import { Fade } from "react-awesome-reveal";
 
 import styles from "./artwork-card.module.scss";
 import { artwork } from "../../types/types";
