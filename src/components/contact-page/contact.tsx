@@ -15,16 +15,12 @@ const Contact: React.FC<Props> = ({ lng }) => {
   const { t } = useTranslation(lng, 'contact');
 
   const actionHandler = async (formData: FormData) => {
-    ref.current?.reset();
     const result = await contact(formData);
-    if (result?.error === 'Invalid input') {
-      toast(t('invalid'));
+    if (result.error) {
+      toast(t(result.error));
       return;
     }
-    if (result?.error instanceof Error) {
-      toast(result.error.message);
-      return;
-    }
+    ref.current?.reset();
     toast(t('success'));
   };
 

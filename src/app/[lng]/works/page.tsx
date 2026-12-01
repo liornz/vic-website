@@ -12,8 +12,8 @@ interface Props {
 }
 
 export const metadata: Metadata = {
-  title: 'Travelblog Sinfronteras - Destinations Page',
-  description: 'Destinations - Sinfronteras Travel Blog - Choose country',
+  title: 'Victor Alaluf Art - Works',
+  description: 'Artworks by Victor Alaluf - choose a category',
 };
 
 const AllCategoriesPage: React.FC<Props> = async ({ params }) => {
