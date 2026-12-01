@@ -4,5 +4,7 @@
   "name": "Tu Nombre",
   "message": "Tu Commentario",
   "button": "Enviar",
-  "validate": "¡Ingrese entradas válidas!"
+  "invalid": "¡Ingrese entradas válidas!",
+  "success": "¡Tu mensaje ha sido enviado con éxito!",
+  "failed": "Lo sentimos, tu mensaje no se pudo enviar. Inténtalo más tarde o escribe a vicalaluf@gmail.com."
 }
