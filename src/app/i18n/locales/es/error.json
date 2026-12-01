@@ -3,5 +3,6 @@
   "sub": "No podemos encontrar la página que busca. ¡Regresar a la página de inicio!",
   "notFoundTitle": "Página no encontrada",
   "notFoundSub": "No podemos encontrar la página que busca.",
-  "home": "Volver al inicio"
+  "home": "Volver al inicio",
+  "tryAgain": "Intentar de nuevo"
 }
