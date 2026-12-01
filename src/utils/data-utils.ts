@@ -3,123 +3,56 @@ import path from 'path';
 import matter from 'gray-matter';
 import { artworkMetaData, categoryMetaData } from './types';
 
-const enCategoryDataDirectory = path.join(process.cwd(), 'data', 'en', 'categories');
-const esCategoryDataDirectory = path.join(process.cwd(), 'data', 'es', 'categories');
+// Every path is written as path.join(process.cwd(), 'data', …) inline so Turbopack can
+// see the reads stay inside data/; otherwise it traces (and deploys) the whole project.
+
+const lang = (locale: string) => (locale === 'es' ? 'es' : 'en');
+const stripMd = (fileName: string) => fileName.replace(/\.md$/, '');
 
 export function getCategoryFileNames(locale: string) {
-  let dataFiles;
-  switch (locale) {
-    case 'en':
-      dataFiles = fs.readdirSync(enCategoryDataDirectory);
-      return dataFiles;
-    case 'es':
-      dataFiles = fs.readdirSync(esCategoryDataDirectory);
-      return dataFiles;
-    default:
-      dataFiles = fs.readdirSync(enCategoryDataDirectory);
-      return dataFiles;
-  }
+  return fs.readdirSync(path.join(process.cwd(), 'data', lang(locale), 'categories'));
 }
 
 export function getCategoryFileData(fileIdentifier: string, locale: string) {
-  const categorySlug = fileIdentifier.replace(/\.md$/, '');
-  let filePath;
-  switch (locale) {
-    case 'en':
-      filePath = path.join(enCategoryDataDirectory, `${categorySlug}.md`);
-      break;
-    case 'es':
-      filePath = path.join(esCategoryDataDirectory, `${categorySlug}.md`);
-      break;
-    default:
-      filePath = path.join(enCategoryDataDirectory, `${categorySlug}.md`);
-  }
-  const fileContent = fs.readFileSync(filePath, 'utf-8');
+  const categorySlug = stripMd(fileIdentifier);
+  const fileContent = fs.readFileSync(
+    path.join(process.cwd(), 'data', lang(locale), 'categories', `${categorySlug}.md`),
+    'utf-8'
+  );
   const { data, content } = matter(fileContent);
-
-  const categoryData = {
-    slug: categorySlug,
-    ...(data as categoryMetaData),
-    content,
-  };
-  return categoryData;
+  return { slug: categorySlug, ...(data as categoryMetaData), content };
 }
 
 export function getAllCategoriesData(locale: string) {
-  const categoryFileNames = getCategoryFileNames(locale);
-  const allCategories = categoryFileNames.map((fileName) => {
-    return getCategoryFileData(fileName, locale);
-  });
-  return allCategories;
+  return getCategoryFileNames(locale).map((fileName) => getCategoryFileData(fileName, locale));
 }
 
-export function buildCategoryDirectory(category: string, locale: string) {
-  const enDataDirectory = path.join(
-    process.cwd(),
-    'data',
-    'en',
-    'works',
-    category
+export function getFileData(category: string, locale: string, fileIdentifier: string) {
+  const fileSlug = stripMd(fileIdentifier);
+  const fileContent = fs.readFileSync(
+    path.join(process.cwd(), 'data', lang(locale), 'works', category, `${fileSlug}.md`),
+    'utf-8'
   );
-  const esDataDirectory = path.join(
-    process.cwd(),
-    'data',
-    'es',
-    'works',
-    category
-  );
-  const directory = locale === 'en' ? enDataDirectory : esDataDirectory;
-  return directory;
-}
-
-export function getFileData(
-  category: string,
-  locale: string,
-  fileIdentifier: string
-) {
-  const directory = buildCategoryDirectory(category, locale);
-  const fileSlug = fileIdentifier.replace(/\.md$/, '');
-  const filePath = path.join(directory, `${fileSlug}.md`);
-  const fileContent = fs.readFileSync(filePath, 'utf-8');
   const { data, content } = matter(fileContent);
-
-  const artworkData = {
-    slug: fileSlug,
-    categorySlug: category,
-    ...(data as artworkMetaData),
-    content,
-  };
-  return artworkData;
+  return { slug: fileSlug, categorySlug: category, ...(data as artworkMetaData), content };
 }
 
 export function getFileNamesPerCategory(category: string, locale: string) {
-
-  const directory = buildCategoryDirectory(category, locale);
-
-  const fileNames = fs.readdirSync(directory);
-  return fileNames;
+  return fs.readdirSync(path.join(process.cwd(), 'data', lang(locale), 'works', category));
 }
 
 export function getArtworksPerCategory(category: string, locale: string) {
-
-  const directory = buildCategoryDirectory(category, locale);
-
-  const fileNames = fs.readdirSync(directory);
-  const filesData = fileNames.map(file => {
-    return getFileData(category, locale, file);
-  });
-  return filesData;
+  return getFileNamesPerCategory(category, locale).map((file) => getFileData(category, locale, file));
 }
-
 
 // URL params are user input: only accept slugs that exist on disk (unknown → 404, not a crash).
 export function categoryExists(category: string, locale: string) {
-  return getCategoryFileNames(locale).some((fileName) => fileName.replace(/\.md$/, '') === category);
+  return getCategoryFileNames(locale).some((fileName) => stripMd(fileName) === category);
 }
 
 export function artworkExists(category: string, locale: string, artwork: string) {
   return (
     categoryExists(category, locale) &&
-    getFileNamesPerCategory(category, locale).some((fileName) => fileName.replace(/\.md$/, '') === artwork)
+    getFileNamesPerCategory(category, locale).some((fileName) => stripMd(fileName) === artwork)
   );
 }
