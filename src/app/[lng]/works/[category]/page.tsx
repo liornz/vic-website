@@ -1,6 +1,7 @@
 import ArtworksPerCagegory from '../../../../components/works/artworks-per-category';
-import { getCategoryFileData, getCategoryFileNames, getArtworksPerCategory } from '../../../../utils/data-utils';
+import { getCategoryFileData, getCategoryFileNames, getArtworksPerCategory, categoryExists } from '../../../../utils/data-utils';
 import { Metadata } from 'next';
+import { notFound } from 'next/navigation';
 import { getPlaiceholder } from 'plaiceholder';
 import path from "node:path";
 import fs from "node:fs/promises";
@@ -11,6 +12,7 @@ interface Props {
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { category, lng } = await params;
+  if (!categoryExists(category, lng)) notFound();
   const categoryData = getCategoryFileData(category, lng);
 
   return {
@@ -21,6 +23,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 
 const ArtworksPerCategory: React.FC<Props> = async ({ params }) => {
   const { lng, category } = await params;
+  if (!categoryExists(category, lng)) notFound();
   const categoryData = getCategoryFileData(category, lng);
   const artworks = getArtworksPerCategory(category, lng);
 

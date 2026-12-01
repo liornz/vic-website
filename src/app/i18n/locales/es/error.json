@@ -1,4 +1,7 @@
 {
   "title": "Algo salió mal...",
-  "sub": "No podemos encontrar la página que busca. ¡Regresar a la página de inicio!"
+  "sub": "No podemos encontrar la página que busca. ¡Regresar a la página de inicio!",
+  "notFoundTitle": "Página no encontrada",
+  "notFoundSub": "No podemos encontrar la página que busca.",
+  "home": "Volver al inicio"
 }
