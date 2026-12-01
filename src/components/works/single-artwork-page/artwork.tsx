@@ -4,12 +4,11 @@ import Image from "next/image";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import ReactMarkdown from "react-markdown";
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useRef } from "react";
 import styles from "./artwork.module.scss";
 import { artwork } from "../../../types/types";
 import { AiOutlineLeft } from "react-icons/ai";
 import { AiOutlineRight } from "react-icons/ai";
-import PreviewArtwork from "./preview-artwork";
 import { useTranslation } from '../../../app/i18n/client';
 
 type ArtworkImageProps = {
@@ -23,7 +22,6 @@ type ArtworkImageProps = {
 interface Props {
   artwork: artwork;
   lng: string;
-  category: string;
   imageName: string;
   imageProps: ArtworkImageProps;
   prevImageProps?: ArtworkImageProps;
@@ -32,9 +30,8 @@ interface Props {
 
 const Artwork: React.FC<Props> = (props) => {
   const { t } = useTranslation(props.lng, 'common');
-  const [imagePreview, setImagePreview] = useState(false);
   const router = useRouter();
-  const { artwork, imageProps, prevImageProps, nextImageProps, imageName, category } = props;
+  const { artwork, imageProps, prevImageProps, nextImageProps, imageName } = props;
   const imagesArray = artwork.images.split("/");
   const imageNamesArray = artwork.imageNames.split("/");
   const imageIndex = imagesArray.findIndex(
@@ -73,13 +70,6 @@ const Artwork: React.FC<Props> = (props) => {
     router.prefetch(previousImagePath);
     router.prefetch(nextImagePath);
   }, [router, previousImagePath, nextImagePath, imagesArray.length]);
-
-  const openPreviewHandler = () => {
-    setImagePreview(true);
-  };
-  const closePreviewHandler = () => {
-    setImagePreview(false);
-  };
 
   // Swipe start point; a ref so a re-render between touchstart and touchmove keeps it.
   const touchStart = useRef<{ x: number; y: number } | null>(null);
@@ -156,7 +146,6 @@ const Artwork: React.FC<Props> = (props) => {
 
           <div
             className={styles.image_container}
-            // onClick={openPreviewHandler}
             onTouchStart={handleTouchStart}
             onTouchMove={handleTouchMove}
           >
@@ -211,13 +200,6 @@ const Artwork: React.FC<Props> = (props) => {
           {artwork.content}
         </ReactMarkdown>
       </div>
-      {imagePreview ? (
-        <PreviewArtwork
-          imageProps={imageProps}
-          imageTitle={artwork.title}
-          close={closePreviewHandler}
-        />
-      ) : null}
     </>
   );
 };
