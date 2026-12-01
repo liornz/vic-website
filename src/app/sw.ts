@@ -19,8 +19,10 @@ declare const self: ServiceWorkerGlobalScope;
 
 const DAY = 24 * 60 * 60;
 
+// Next responses carry `Vary: rsc, next-router-*`; without ignoreVary, expiry's
+// cache.delete(url) matches nothing and expired entries stay in the cache forever.
 const expiration = (maxEntries: number, maxAgeSeconds: number) =>
-  new ExpirationPlugin({ maxEntries, maxAgeSeconds });
+  new ExpirationPlugin({ maxEntries, maxAgeSeconds, matchOptions: { ignoreVary: true } });
 
 // Media is requested in byte ranges (206), which caches can't store. Fetch the whole file
 // instead so it gets cached (200); RangeRequestsPlugin then serves ranges from the cache.
