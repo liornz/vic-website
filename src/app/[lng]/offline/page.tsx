@@ -7,6 +7,8 @@ type OfflinePageProps = {
 
 export default async function OfflinePage({ params }: OfflinePageProps) {
   const { lng } = await params;
+  // Server-side i18n helper (async function), not a React hook despite its name.
+  // eslint-disable-next-line react-hooks/rules-of-hooks
   const { t } = await useTranslation(lng, 'offline');
   return (
     <div className={styles.section}>

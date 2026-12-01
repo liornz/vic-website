@@ -1,6 +1,5 @@
 import { Metadata } from 'next';
 import AllCategories from '../../../components/works/categories/all-categories';
-import { category } from '../../../types/types';
 import { getAllCategoriesData } from '../../../utils/data-utils';
 import React from 'react';
 import { getPlaiceholder } from 'plaiceholder';
