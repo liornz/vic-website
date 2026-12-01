@@ -1,12 +1,12 @@
 'use server';
 
+import { Resend } from 'resend';
 import { z } from 'zod';
-const sgMail = require('@sendgrid/mail');
-sgMail.setApiKey(process.env.SENDGRID_API_KEY);
 
 const TO = 'vicalaluf@gmail.com';
-// Must stay a sender verified in SendGrid.
-const FROM = 'info@sinfronteras-travelblog.com';
+// victoralaluf.com must be a verified domain in Resend (DNS records in Vercel).
+// No mailbox behind it: replies go to replyTo (the visitor).
+const FROM = 'Victor Alaluf Art website <noreply@victoralaluf.com>';
 
 const schema = z.object({
   email: z.email().max(254),
@@ -29,7 +29,8 @@ export const contact = async (formData: FormData): Promise<ContactResult> => {
   const { email, name, message } = parsed.data;
 
   try {
-    await sgMail.send({
+    // Created per call: the constructor throws when RESEND_API_KEY is unset (e.g. local builds).
+    const { error } = await new Resend(process.env.RESEND_API_KEY).emails.send({
       to: TO,
       from: FROM,
       replyTo: email,
@@ -37,8 +38,9 @@ export const contact = async (formData: FormData): Promise<ContactResult> => {
       text: `New message from ${name} - ${email}\n\n${message}`,
       html: `<h2>New message from ${escapeHtml(name)} - ${escapeHtml(email)}</h2><hr><p>${escapeHtml(message).replace(/\n/g, '<br>')}</p>`,
     });
+    if (error) throw error;
   } catch (error) {
-    console.error('contact form: SendGrid send failed', error);
+    console.error('contact form: Resend send failed', error);
     return { error: 'failed' };
   }
   return {};
