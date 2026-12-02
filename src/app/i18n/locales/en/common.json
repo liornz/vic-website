@@ -10,5 +10,18 @@
   "metext7": "Other projects express an attempt to bring to awareness and call for reflection on our current social structure and moral values, which constitute the connecting threads of humanity.",
   "swipe_image": "Swipe right or left to see more images",
   "click_image": "Click on the image to enlarge",
-  "image_count": "Image {{current}} of {{total}}"
+  "image_count": "Image {{current}} of {{total}}",
+  "materials": "Materials",
+  "dimensions": "Dimensions",
+  "year": "Year",
+  "previous_image": "Previous image",
+  "next_image": "Next image",
+  "enlarge_image": "View full screen",
+  "close": "Close",
+  "zoom_in": "Zoom in",
+  "zoom_out": "Zoom out",
+  "gallery": "Image gallery",
+  "slide_label": "Image {{current}} of {{total}}",
+  "show_image": "Show image {{index}}",
+  "thumbnails": "All images"
 }

@@ -1,207 +1,117 @@
-'use client'
+'use client';
 
-import Image from "next/image";
-import Link from "next/link";
-import { useRouter } from "next/navigation";
-import ReactMarkdown from "react-markdown";
-import { useEffect, useRef } from "react";
-import styles from "./artwork.module.scss";
-import { artwork } from "../../../types/types";
-import { AiOutlineLeft } from "react-icons/ai";
-import { AiOutlineRight } from "react-icons/ai";
-import { useTranslation } from '../../../app/i18n/client';
-
-type ArtworkImageProps = {
-  blurDataURL: string;
-  src: string;
-  height: number;
-  width: number;
-  type?: string | undefined;
-};
+import * as React from 'react';
+import Link from 'next/link';
+import ReactMarkdown from 'react-markdown';
+import { ChevronRightIcon } from 'lucide-react';
+import { useTranslation } from '@/app/i18n/client';
+import { localeHref } from '@/lib/utils';
+import type { artwork } from '@/types/types';
+import ArtworkGallery, { type GalleryImage } from './artwork-gallery';
 
 interface Props {
   artwork: artwork;
+  images: GalleryImage[];
+  initialIndex: number;
+  categoryName: string;
   lng: string;
-  imageName: string;
-  imageProps: ArtworkImageProps;
-  prevImageProps?: ArtworkImageProps;
-  nextImageProps?: ArtworkImageProps;
 }
 
-const Artwork: React.FC<Props> = (props) => {
-  const { t } = useTranslation(props.lng, 'common');
-  const router = useRouter();
-  const { artwork, imageProps, prevImageProps, nextImageProps, imageName } = props;
-  const imagesArray = artwork.images.split("/");
-  const imageNamesArray = artwork.imageNames.split("/");
-  const imageIndex = imagesArray.findIndex(
-    (image) => image.replace(/\.jpg$|\.png$|\.jfif$/, "") === imageName
-  );
+const stripExt = (file: string) => file.replace(/\.(jpe?g|png|jfif)$/i, '');
+const capitalize = (s: string) => s.charAt(0).toUpperCase() + s.slice(1);
 
-  const nextImage = (index: number) => {
-    if (index === imagesArray.length - 1) {
-      return imagesArray[0].replace(/\.jpg$|\.png$|\.jfif$/, "");
-    } else {
-      return imagesArray[index + 1].replace(/\.jpg$|\.png$|\.jfif$/, "");
-    }
+export default function Artwork({ artwork, images, initialIndex, categoryName, lng }: Props) {
+  const { t } = useTranslation(lng, 'common');
+  const { t: tNav } = useTranslation(lng, 'nav');
+  const [selected, setSelected] = React.useState(initialIndex);
+
+  const imageFiles = artwork.images.split('/');
+  const imageNames = artwork.imageNames ? artwork.imageNames.split('/') : [];
+  const currentName = imageNames[selected];
+
+  const handleSelect = (i: number) => {
+    setSelected(i);
+    // Keep the URL shareable without a server round trip per image.
+    const path = localeHref(lng, `/works/${artwork.categorySlug}/${artwork.slug}/${stripExt(imageFiles[i])}`);
+    if (window.location.pathname !== path) window.history.replaceState(window.history.state, '', path);
   };
 
-  const previousImage = (index: number) => {
-    if (index === 0) {
-      return imagesArray[imagesArray.length - 1].replace(
-        /\.jpg$|\.png$|\.jfif$/,
-        ""
-      );
-    } else {
-      return imagesArray[index - 1].replace(/\.jpg$|\.png$|\.jfif$/, "");
-    }
-  };
-
-  const nextImagePath = `/works/${artwork.categorySlug}/${
-    artwork.slug
-  }/${nextImage(imageIndex)}`;
-
-  const previousImagePath = `/works/${artwork.categorySlug}/${
-    artwork.slug
-  }/${previousImage(imageIndex)}`;
-
-  useEffect(() => {
-    if (imagesArray.length < 2) return;
-    router.prefetch(previousImagePath);
-    router.prefetch(nextImagePath);
-  }, [router, previousImagePath, nextImagePath, imagesArray.length]);
-
-  // Swipe start point; a ref so a re-render between touchstart and touchmove keeps it.
-  const touchStart = useRef<{ x: number; y: number } | null>(null);
-
-  function handleTouchStart(evt: React.TouchEvent<HTMLDivElement>) {
-    const firstTouch = evt.touches[0];
-    touchStart.current = { x: firstTouch.clientX, y: firstTouch.clientY };
-  }
-
-  function handleTouchMove(evt: React.TouchEvent<HTMLDivElement>) {
-    const start = touchStart.current;
-    if (!start) {
-      return;
-    }
-
-    const xUp = evt.touches[0].clientX;
-    const yUp = evt.touches[0].clientY;
-
-    const xDiff = start.x - xUp;
-    const yDiff = start.y - yUp;
-
-    if (Math.abs(xDiff) > Math.abs(yDiff)) {
-      if (xDiff > 0) {
-        router.push(nextImagePath);
-      } else {
-        router.push(previousImagePath);
-      }
-    } else {
-      // if (yDiff > 0) {
-      //   console.log('swipe down');
-      //   /* down swipe */
-      // } else {
-      //   console.log('swipe up');
-      //   /* up swipe */
-      // }
-    }
-    touchStart.current = null;
-  }
-
-  const artworkData = (
-    <div className={styles.data}>
-      {imageNamesArray[imageIndex] ? (
-        <h1>{imageNamesArray[imageIndex]}</h1>
-      ) : null}
-      <h3>{artwork.materials}</h3>
-      <p>{artwork.measurements}</p>
-      <p>{artwork.year}</p>
-      <p
-        className={styles.image_count}
-        style={imagesArray.length < 2 ? { display: "none" } : {}}
-      >
-        {t('image_count', { current: imageIndex + 1, total: imagesArray.length })}
-      </p>
-      <p className={styles.mobile}>{t('swipe_image')}</p>
-      {/* <p className={styles.mobile}>{t('click_image')}</p> */}
-    </div>
-  );
+  const details = [
+    { label: t('materials'), value: artwork.materials },
+    { label: t('dimensions'), value: artwork.measurements },
+    { label: t('year'), value: artwork.year },
+  ].filter((d) => d.value);
 
   return (
-    <>
-      <h1 className={styles.title}>{artwork.title}</h1>
-      <div className={styles.main}>
-        {artworkData}
-        <div className={styles.image_carousel}>
-          <Link href={previousImagePath}>
-            <span
-              role="button"
-              className={styles.button_minus}
-              style={imagesArray.length < 2 ? { display: "none" } : {}}
-            >
-              <AiOutlineLeft size="2rem" />
-            </span>
-          </Link>
+    <article className="mx-auto max-w-7xl px-4 pt-6 pb-20 sm:px-6 lg:px-8 lg:pt-10">
+      <header className="mb-6 lg:mb-8">
+        <nav aria-label="Breadcrumb">
+          <ol className="m-0 flex list-none flex-wrap items-center gap-1.5 p-0 text-xs font-medium tracking-[0.16em] text-muted-foreground uppercase">
+            <li>
+              <Link href={localeHref(lng, '/works')} className="transition-colors hover:text-foreground">
+                {tNav('works')}
+              </Link>
+            </li>
+            <li aria-hidden>
+              <ChevronRightIcon className="size-3.5" />
+            </li>
+            <li>
+              <Link
+                href={localeHref(lng, `/works/${artwork.categorySlug}`)}
+                className="transition-colors hover:text-foreground"
+              >
+                {capitalize(categoryName)}
+              </Link>
+            </li>
+          </ol>
+        </nav>
+        <h1 className="mt-3 mb-0 font-serif text-4xl leading-tight font-medium text-balance sm:text-5xl">
+          {artwork.title}
+        </h1>
+        {currentName && (
+          <p className="mt-1 mb-0 font-serif text-xl text-muted-foreground italic sm:text-2xl">{currentName}</p>
+        )}
+      </header>
 
-          <div
-            className={styles.image_container}
-            onTouchStart={handleTouchStart}
-            onTouchMove={handleTouchMove}
-          >
-            <Image
-              className={styles.image}
-              {...imageProps}
-              placeholder="blur"
-              alt={artwork.title}
-              sizes="90vw"
-              style={{
-                objectFit: "contain",
-                objectPosition: "50% 50%",
-                height: "100%",
-                width: "100%",
-              }}
-              priority
-            />
-          </div>
-          <div className={styles.sr_preload} aria-hidden>
-            {prevImageProps ? (
-              <Image
-                {...prevImageProps}
-                alt=""
-                aria-hidden
-                loading="eager"
-                sizes="90vw"
-              />
-            ) : null}
-            {nextImageProps ? (
-              <Image
-                {...nextImageProps}
-                alt=""
-                aria-hidden
-                loading="eager"
-                sizes="90vw"
-              />
-            ) : null}
-          </div>
-          <Link href={nextImagePath}>
-            <span
-              role="button"
-              className={styles.button_plus}
-              style={imagesArray.length < 2 ? { display: "none" } : {}}
-            >
-              <AiOutlineRight size="2rem" />
-            </span>
-          </Link>
+      <div className="grid grid-cols-1 gap-8 lg:grid-cols-[minmax(0,1fr)_17rem] lg:gap-12">
+        <ArtworkGallery
+          images={images}
+          initialIndex={initialIndex}
+          alt={artwork.title}
+          onSelect={handleSelect}
+          labels={{
+            previous: t('previous_image'),
+            next: t('next_image'),
+            close: t('close'),
+            zoomIn: t('zoom_in'),
+            zoomOut: t('zoom_out'),
+            gallery: t('gallery'),
+            slide: t('slide_label', { current: '{index}', total: '{total}' }),
+            enlarge: t('enlarge_image'),
+            thumbnails: t('thumbnails'),
+            showImage: t('show_image', { index: '{index}' }),
+          }}
+        />
+
+        {details.length > 0 && (
+          <aside className="lg:pt-1">
+            <dl className="m-0 divide-y border-y">
+              {details.map(({ label, value }) => (
+                <div key={label} className="grid grid-cols-[7rem_1fr] gap-4 py-3.5 lg:grid-cols-1 lg:gap-1">
+                  <dt className="text-xs font-medium tracking-[0.16em] text-muted-foreground uppercase">{label}</dt>
+                  <dd className="m-0 text-[0.95rem]">{value}</dd>
+                </div>
+              ))}
+            </dl>
+          </aside>
+        )}
+      </div>
+
+      {artwork.content.trim() && (
+        <div className="mx-auto mt-14 max-w-[68ch] text-[1.05rem] leading-[1.75] text-pretty text-foreground/85 lg:mt-20 [&_h2]:mt-12 [&_h2]:mb-3 [&_h2]:font-serif [&_h2]:text-3xl [&_h2]:font-medium [&_h2]:text-foreground [&_h3]:mt-10 [&_h3]:mb-2 [&_h3]:font-serif [&_h3]:text-2xl [&_h3]:font-medium [&_h3]:text-foreground [&_p]:my-4">
+          <ReactMarkdown>{artwork.content}</ReactMarkdown>
         </div>
-      </div>
-      <div className={styles.details}>
-        <ReactMarkdown>
-          {artwork.content}
-        </ReactMarkdown>
-      </div>
-    </>
+      )}
+    </article>
   );
-};
-
-export default Artwork;
+}

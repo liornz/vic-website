@@ -10,5 +10,18 @@
   "image_count": "Imagen {{current}} de {{total}}",
   "select": "CATEGORÍAS DE OBRAS",
   "swipe_image": "Desliza hacia la derecha o la izquierda para ver más imágenes",
-  "click_image": "Haz clic en la imagen para ampliarla"
+  "click_image": "Haz clic en la imagen para ampliarla",
+  "materials": "Materiales",
+  "dimensions": "Dimensiones",
+  "year": "Año",
+  "previous_image": "Imagen anterior",
+  "next_image": "Imagen siguiente",
+  "enlarge_image": "Ver en pantalla completa",
+  "close": "Cerrar",
+  "zoom_in": "Acercar",
+  "zoom_out": "Alejar",
+  "gallery": "Galería de imágenes",
+  "slide_label": "Imagen {{current}} de {{total}}",
+  "show_image": "Mostrar imagen {{index}}",
+  "thumbnails": "Todas las imágenes"
 }
