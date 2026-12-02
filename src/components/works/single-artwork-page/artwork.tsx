@@ -2,7 +2,6 @@
 
 import * as React from 'react';
 import Link from 'next/link';
-import ReactMarkdown from 'react-markdown';
 import { ChevronRightIcon } from 'lucide-react';
 import { useTranslation } from '@/app/i18n/client';
 import { localeHref } from '@/lib/utils';
@@ -15,12 +14,14 @@ interface Props {
   initialIndex: number;
   categoryName: string;
   lng: string;
+  /** Artwork text, rendered on the server so react-markdown stays out of the client bundle. */
+  body?: React.ReactNode;
 }
 
 const stripExt = (file: string) => file.replace(/\.(jpe?g|png|jfif)$/i, '');
 const capitalize = (s: string) => s.charAt(0).toUpperCase() + s.slice(1);
 
-export default function Artwork({ artwork, images, initialIndex, categoryName, lng }: Props) {
+export default function Artwork({ artwork, images, initialIndex, categoryName, lng, body }: Props) {
   const { t } = useTranslation(lng, 'common');
   const { t: tNav } = useTranslation(lng, 'nav');
   const [selected, setSelected] = React.useState(initialIndex);
@@ -107,9 +108,9 @@ export default function Artwork({ artwork, images, initialIndex, categoryName, l
         )}
       </div>
 
-      {artwork.content.trim() && (
+      {body && (
         <div className="mx-auto mt-14 max-w-[68ch] text-[1.05rem] leading-[1.75] text-pretty text-foreground/85 lg:mt-20 [&_h2]:mt-12 [&_h2]:mb-3 [&_h2]:font-serif [&_h2]:text-3xl [&_h2]:font-medium [&_h2]:text-foreground [&_h3]:mt-10 [&_h3]:mb-2 [&_h3]:font-serif [&_h3]:text-2xl [&_h3]:font-medium [&_h3]:text-foreground [&_p]:my-4">
-          <ReactMarkdown>{artwork.content}</ReactMarkdown>
+          {body}
         </div>
       )}
     </article>

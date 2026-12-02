@@ -3,6 +3,7 @@ import { notFound } from 'next/navigation';
 import React from 'react';
 import { getPlaiceholder } from 'plaiceholder';
 import { Metadata } from 'next';
+import ReactMarkdown from 'react-markdown';
 import { excerpt } from '@/lib/excerpt';
 import Artwork from '@/components/works/single-artwork-page/artwork';
 import path from "node:path";
@@ -71,6 +72,7 @@ const SingleDestinationPage: React.FC<Props> = async (props) => {
       initialIndex={imageIndex}
       categoryName={categoryName}
       lng={lng}
+      body={fileData.content.trim() ? <ReactMarkdown>{fileData.content}</ReactMarkdown> : undefined}
     />
   );
 };
