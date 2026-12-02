@@ -1,0 +1,296 @@
+{
+ "en/drawings/book-paper": {
+  "status": "new",
+  "original": "",
+  "note": "Based on the installation photos (room papered with book pages, printed frames)."
+ },
+ "es/drawings/book-paper": {
+  "status": "new",
+  "original": "",
+  "note": "Based on the installation photos (room papered with book pages, printed frames)."
+ },
+ "en/drawings/ink-drawings-small": {
+  "status": "new",
+  "original": "",
+  "note": "Ties into the existing Ink Drawings (Big Format) text. I did not mention wire, since none is visible in these."
+ },
+ "es/drawings/ink-drawings-small": {
+  "status": "new",
+  "original": "",
+  "note": "Ties into the existing Ink Drawings (Big Format) text. I did not mention wire, since none is visible in these."
+ },
+ "en/drawings/jewish-museum": {
+  "status": "new",
+  "original": "",
+  "note": "PLEASE CHECK: I don't know the context of the commission or exhibition. The reading (fire, loss, survival) is based only on the burned edges and the title."
+ },
+ "es/drawings/jewish-museum": {
+  "status": "new",
+  "original": "",
+  "note": "PLEASE CHECK: I don't know the context of the commission or exhibition. The reading (fire, loss, survival) is based only on the burned edges and the title."
+ },
+ "en/drawings/lid-drawings": {
+  "status": "new",
+  "original": "",
+  "note": ""
+ },
+ "es/drawings/lid-drawings": {
+  "status": "new",
+  "original": "",
+  "note": ""
+ },
+ "en/drawings/plaster-drawings": {
+  "status": "new",
+  "original": "",
+  "note": ""
+ },
+ "es/drawings/plaster-drawings": {
+  "status": "new",
+  "original": "",
+  "note": ""
+ },
+ "en/drawings/shadow": {
+  "status": "new",
+  "original": "",
+  "note": "Links this series to the installation 'Shadow' (2008). Remove that sentence if they aren't related."
+ },
+ "es/drawings/shadow": {
+  "status": "new",
+  "original": "",
+  "note": "Links this series to the installation 'Shadow' (2008). Remove that sentence if they aren't related."
+ },
+ "en/installations/descalso": {
+  "status": "new",
+  "original": "",
+  "note": "Interpretation of the ladder and houses is mine. It links the paprika to the 'Red' text."
+ },
+ "es/installations/descalso": {
+  "status": "new",
+  "original": "",
+  "note": "Interpretation of the ladder and houses is mine. It links the paprika to the 'Red' text."
+ },
+ "en/installations/fallen-leaves": {
+  "status": "new",
+  "original": "",
+  "note": "PLEASE CHECK: the patches look like Hebrew names plus ID-style numbers, so I read the work as a memorial. If it commemorates specific people (e.g. fallen soldiers), it should say so."
+ },
+ "es/installations/fallen-leaves": {
+  "status": "new",
+  "original": "",
+  "note": "PLEASE CHECK: the patches look like Hebrew names plus ID-style numbers, so I read the work as a memorial. If it commemorates specific people (e.g. fallen soldiers), it should say so."
+ },
+ "en/installations/inner-compass": {
+  "status": "new",
+  "original": "",
+  "note": "PLEASE CHECK how the sensor works: whose heartbeat it reads and how the light responds. I inferred it from the materials list."
+ },
+ "es/installations/inner-compass": {
+  "status": "new",
+  "original": "",
+  "note": "PLEASE CHECK how the sensor works: whose heartbeat it reads and how the light responds. I inferred it from the materials list."
+ },
+ "en/installations/shadow": {
+  "status": "new",
+  "original": "",
+  "note": ""
+ },
+ "es/installations/shadow": {
+  "status": "new",
+  "original": "",
+  "note": ""
+ },
+ "en/photography/oblivion": {
+  "status": "new",
+  "original": "",
+  "note": ""
+ },
+ "es/photography/oblivion": {
+  "status": "new",
+  "original": "",
+  "note": ""
+ },
+ "en/sculptures/fading-path": {
+  "status": "new",
+  "original": "",
+  "note": ""
+ },
+ "es/sculptures/fading-path": {
+  "status": "new",
+  "original": "",
+  "note": ""
+ },
+ "en/sculptures/falling-angle": {
+  "status": "new",
+  "original": "",
+  "note": "PLEASE CHECK the title: 'Falling Angle' looks like a typo for 'Falling Angel'. The text assumes 'angel'. I haven't changed the title."
+ },
+ "es/sculptures/falling-angle": {
+  "status": "new",
+  "original": "",
+  "note": "PLEASE CHECK the title: 'Falling Angle' looks like a typo for 'Falling Angel'. The text assumes 'angel'. I haven't changed the title."
+ },
+ "en/sculptures/golden-flavor": {
+  "status": "new",
+  "original": "",
+  "note": ""
+ },
+ "es/sculptures/golden-flavor": {
+  "status": "new",
+  "original": "",
+  "note": ""
+ },
+ "en/sculptures/inner-reflection": {
+  "status": "new",
+  "original": "",
+  "note": ""
+ },
+ "es/sculptures/inner-reflection": {
+  "status": "new",
+  "original": "",
+  "note": ""
+ },
+ "en/sculptures/last-flight-of-the-phoenix": {
+  "status": "new",
+  "original": "",
+  "note": ""
+ },
+ "es/sculptures/last-flight-of-the-phoenix": {
+  "status": "new",
+  "original": "",
+  "note": ""
+ },
+ "en/sculptures/lost-garden": {
+  "status": "new",
+  "original": "",
+  "note": ""
+ },
+ "es/sculptures/lost-garden": {
+  "status": "new",
+  "original": "",
+  "note": ""
+ },
+ "en/sculptures/roentgen": {
+  "status": "new",
+  "original": "",
+  "note": ""
+ },
+ "es/sculptures/roentgen": {
+  "status": "new",
+  "original": "",
+  "note": ""
+ },
+ "en/sculptures/savage-beauty": {
+  "status": "new",
+  "original": "",
+  "note": ""
+ },
+ "es/sculptures/savage-beauty": {
+  "status": "new",
+  "original": "",
+  "note": ""
+ },
+ "en/sculptures/self-portrait": {
+  "status": "new",
+  "original": "",
+  "note": ""
+ },
+ "es/sculptures/self-portrait": {
+  "status": "new",
+  "original": "",
+  "note": ""
+ },
+ "en/sculptures/untitled1": {
+  "status": "new",
+  "original": "",
+  "note": "Links the work to 'AB Minus' (also made with human hair)."
+ },
+ "es/sculptures/untitled1": {
+  "status": "new",
+  "original": "",
+  "note": "Links the work to 'AB Minus' (also made with human hair)."
+ },
+ "en/sculptures/untitled2": {
+  "status": "new",
+  "original": "",
+  "note": "",
+  "meta": "Brokem → Broken"
+ },
+ "es/sculptures/untitled2": {
+  "status": "new",
+  "original": "",
+  "note": ""
+ },
+ "en/video-art/trust": {
+  "status": "new",
+  "original": "",
+  "note": "PLEASE CHECK: based on a single still image only.",
+  "meta": "Minuets → Minutes"
+ },
+ "es/video-art/trust": {
+  "status": "new",
+  "original": "",
+  "note": "PLEASE CHECK: based on a single still image only."
+ },
+ "en/drawings/ink-drawings-big": {
+  "status": "changed",
+  "original": "All Ink Works make an implicit reference to an open wound. The wire which runs through each piece makes the burning sensation of the open wound even more explicit. It is a rusted or barbed wire, associated with fences, which divide people and acts like a wound. However, that which divides us also connects us this may reflect some hope. The wire was taken from a conflict zone, regarding which the artist has an ambivalent emotional relation.\n### Judas\nThe shape of this work is reminiscent of a heart and is referred to Judas’ betrayal of Jesus. Judas betrayed his friend, whom he also loved and according to some interpretations hanged himself as an act of remorse. This sort of motivation, these drives and mixed emotions are active in all humans and are responsible for relations between individuals and people throughout human history. Judas, and the conflicts his story brings out, is therefore present within us all. In this work the background color is purple which signifies power.\n### Cain and Abel\nThis work has an implicit reference to the story of Cain and Abel. Here one can see that the two pieces of paper are cut out of one original piece, just like the two brothers. The original piece of paper was in this case cut in half by pouring water, which signifies purity. Unlike the ink, the water does not leave traces behind. Still one can see the painful evidence of the traumatic split. The story of Cain and Abel of course has to do with jealousy, pride and anger. The color used as background in this work is yellow associated with the above emotions.\n### Bleeding Thorns\nThe work has reference to the crown of thorns believed to have been placed on Jesus’ head prior to his crucifixion. This is usually taken to symbolize the obsession of Jesus’ captors in causing him pain. In this work, the background color used is therefore red which signifies lust, passion but also love. Moreover, the crown is usually associated with power and authority but in the biblical story it was used as a form of humiliation and mockery. This can be seen as a metaphor. We all want to be crowned but do we really deserve this crown. Does the act of crowning really gives us power and dignity or is it just a form of vanity?",
+  "note": "Spelling/grammar only."
+ },
+ "en/drawings/untouched-memories": {
+  "status": "changed",
+  "original": "This work has to do with a crisis of identity and a longing to be reunited with our memories of early childhood and home. It tried to salvage a layer of memories that we always carry with us even though they are sometime unrecognizable on the surface.",
+  "note": "Spelling/grammar only."
+ },
+ "en/installations/memories": {
+  "status": "changed",
+  "original": "At the basis pf this work is a deep feeling of frustration and instability. The displayed items reflect, each in its own way, the elements of a deep crisis, which is projected onto the future. This sense of frustration is expressed as a sort of wound or dislocation of elements. In other cases this frustration can manifest itself as processes of deterioration and the falling-apart of the organic tissue. The frustration spreads without any ability to stop its spread.",
+  "note": "Spelling/grammar only."
+ },
+ "en/installations/red": {
+  "status": "changed",
+  "original": "This installation makes reference to moment when a blood vessel is cut and to the blood flowing from the veins. The ceramic tubes are hand-made and refer to the fragility of our body. They are each unique and their inner part resembles the shape of arteries. The red paprika powder, which in some societies is used as a natural remedy, refers to the flowing of the blood but also to the attempt to heal the wounded body.",
+  "note": "Spelling/grammar only."
+ },
+ "en/installations/secretion": {
+  "status": "changed",
+  "original": "This work is based on a unique ceramic object that is intended to reflect the fragility and layers of the human body. The ceramic object is penetrated by a metal rode and there is an implicit reference to the insertion of needles or other medical objects into the human tissue. The latex makes reference to the deterioration of the skin and pain.",
+  "note": "Spelling/grammar only."
+ },
+ "en/installations/transition": {
+  "status": "changed",
+  "original": "This work is based on a unique ceramic object that is intended to reflect the fragility and layers of the human body. The ceramic object is held by a rope made of braided human hair. There is here reference to the contrast between the heavy and the light and the instability of an object held by a thin thread. An implicit reference is made to the fragility and sensibility of life.",
+  "note": "Spelling/grammar only.",
+  "meta": "Hier Braids → Hair Braids"
+ },
+ "en/installations/identity": {
+  "status": "changed",
+  "original": "We can approach the issue of identity from two distinct aspects. We can focus on the individual, personal aspect of identity, which highlights the uniqueness of the individual in contrast to other human beings or we can focus on the social aspect, which highlights the shared aspects of identity, through which we become part of a community. From the social point of view we define ourselves as belonging to an ethnic group, a nationality, gender, as part of a shared ideology etc.\nThis artwork attempts to combine the two points of view – the individual and the social. The Jerba plant is used to make Mate, a sort of tea that is common is some parts of South America. One usually drink it with friends and therefore as part of a group. However, the Jerba powder is used here to make the pattern of a fingerprint, which is a unique aspect of our identity.",
+  "note": "Spelling/grammar only.",
+  "meta": "Jerba → Yerba"
+ },
+ "en/sculptures/deadly-beauty": {
+  "status": "changed",
+  "original": "The work represents a modern attempt to deal with the traditional notion of vanity, which has a long history in art. It therefore refers to the contrast between the notions of beauty and decay. The image of the golden skull combines the notions of on the one hand death and on the other hand beauty and luxury. The butterflies represent the circle of life and the bitter realization that life is short, fragile but nevertheless priceless.",
+  "note": "Spelling/grammar only."
+ },
+ "en/installations/synapsis": {
+  "status": "changed",
+  "original": "In the modern world, we seem to be lost in translation. On the one hand, forms of mass media and networking have enabled people to connect in ways that would seem impossible just a decade ago. On the other hand, we seem to have lost the ability to connect directly, on a personal level. We seem to have lost our sense of identity. This work refers to connectivity, both between human beings and between ourselves and our experiences, hopes, dreams and values. It uses the common material of card-board and gives it a new meaning and context.\n\nThis work deals mainly with the fragility of that element, which gives stability and structure to the organic body. The material being used – plaster – points out as well to the notion of fragility. The circular shape may refer to the transition from a material to an immaterial form, and to the contrast and the connection between body and soul. There is reference to the spinal cord, which is required to keep the whole structure intact. It also protects our central nerve system. This work, therefore, raises the question of what makes us into a unity, what brings us together and how do we keep this complex unity intact? The spinal cord can also be seen as a metaphor to our moral standing and this may be the connecting point between the human body and society as a whole. How do we keep our moral standing and our integrity? How do we address the moral challenges we are confronted with? Will we succeed in holding the different threads of our society together despite the differences? These questions receive a strong emphasis in current days when much of our moral standing and our liberal values come under attack. Each decision we take, no matter how small, can have far-reaching effects on our lives, on the structure and the direction that we as a society take.",
+  "note": "Removed the 2nd paragraph (plaster, spine, circular shape). It describes Tied Hands, not this cardboard work, so it moved there."
+ },
+ "en/installations/tied-hands": {
+  "status": "replaced",
+  "original": "The leitmotif of this work has to do with the notion of fragility. There is an implicit reference to those structural elements which, despite their fragile nature, are nevertheless required to hold the whole intact and to provide stability. One would have expected the structural elements to be the strongest but as it turns out they are no less fragile and sensitive than the content they are designed to protect. In an analogy to a living organism, the fragile body of these works is held intact by a no less fragile structure.",
+  "note": "Generic “fragility” text replaced by the paragraph moved from Synapsis (plaster vertebrae, circle, threads match this work). Opening sentence names the spine explicitly."
+ },
+ "es/installations/synapsis": {
+  "status": "changed",
+  "original": "En el mundo moderno, parecemos estar perdidos en la traducción. Por un lado, los medios de comunicación masiva y las redes han permitido que las personas se conecten de maneras que habrían parecido imposibles hace apenas una década. Por otro lado, parecemos haber perdido la capacidad de conectarnos de forma directa, en un plano personal. Parecemos haber perdido nuestro sentido de identidad. Esta obra remite a la conectividad, tanto entre los seres humanos como entre nosotros mismos y nuestras experiencias, esperanzas, sueños y valores. Utiliza un material común como el cartón y le otorga un nuevo significado y un nuevo contexto.\n\nEsta obra trata principalmente de la fragilidad de aquel elemento que otorga estabilidad y estructura al cuerpo orgánico. El material utilizado – el yeso – alude también a la noción de fragilidad. La forma circular puede remitir a la transición de una forma material a una inmaterial, y al contraste y la conexión entre cuerpo y alma. Hay una referencia a la columna vertebral, necesaria para mantener intacta toda la estructura. También protege nuestro sistema nervioso central. Esta obra plantea, por lo tanto, la pregunta: ¿qué nos convierte en una unidad, qué nos une y cómo mantenemos intacta esta unidad compleja? La columna vertebral también puede verse como una metáfora de nuestra integridad moral, y este puede ser el punto de conexión entre el cuerpo humano y la sociedad en su conjunto. ¿Cómo sostenemos nuestra postura moral y nuestra integridad? ¿Cómo afrontamos los desafíos morales a los que nos vemos enfrentados? ¿Lograremos mantener unidos los distintos hilos de nuestra sociedad a pesar de las diferencias? Estas preguntas cobran especial relevancia en la actualidad, cuando gran parte de nuestra postura moral y de nuestros valores liberales se ven atacados. Cada decisión que tomamos, por pequeña que sea, puede tener efectos de gran alcance en nuestras vidas, en la estructura y en el rumbo que tomamos como sociedad.",
+  "note": "Removed the 2nd paragraph (plaster, spine, circular shape). It describes Tied Hands, not this cardboard work, so it moved there."
+ },
+ "es/installations/tied-hands": {
+  "status": "replaced",
+  "original": "El leitmotiv de esta obra tiene que ver con la noción de fragilidad. Hay una referencia implícita a aquellos elementos estructurales que, a pesar de su naturaleza frágil, deben sin embargo mantener la integridad del conjunto y aportar estabilidad. Cabría esperar que los elementos estructurales fueran los más fuertes, pero resulta que no son menos frágiles y sensibles que el contenido que están destinados a proteger. En analogía con un organismo vivo, el cuerpo frágil de estas obras se mantiene íntegro gracias a una estructura no menos frágil.",
+  "note": "Generic “fragility” text replaced by the paragraph moved from Synapsis (plaster vertebrae, circle, threads match this work). Opening sentence names the spine explicitly."
+ }
+}
