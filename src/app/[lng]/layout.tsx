@@ -1,7 +1,8 @@
 import { SpeedInsights } from '@vercel/speed-insights/next';
 import { dir } from 'i18next';
 import type { Metadata, Viewport } from 'next';
-import { Lato } from 'next/font/google';
+import { Cormorant_Garamond, Inter } from 'next/font/google';
+import { useTranslation } from '../i18n';
 import { languages } from '../i18n/settings';
 import './globals.css';
 
@@ -10,15 +11,20 @@ export async function generateStaticParams() {
 }
 
 import Footer from '@/components/footer/footer';
-import SideDrawer from '@/components/layout/sideDrawer';
+import SiteHeader from '@/components/layout/site-header';
 import CookiesProviderWrapper from '@/components/providers/cookies-provider';
 import { SerwistProvider } from '@/components/providers/serwist-provider';
 import { getAllCategoriesData } from '@/utils/data-utils';
-import { ToastContainer } from 'react-toastify';
-import 'react-toastify/dist/ReactToastify.css';
-import '../../../styles/globals.scss';
+import { Toaster } from '@/components/ui/sonner';
 
-const lato = Lato({ subsets: ['latin'], weight: ['400', '700'] });
+const inter = Inter({ subsets: ['latin'], variable: '--font-inter', display: 'swap' });
+const cormorant = Cormorant_Garamond({
+    subsets: ['latin'],
+    weight: ['400', '500'],
+    style: ['normal', 'italic'],
+    variable: '--font-cormorant',
+    display: 'swap',
+});
 
 export const metadata: Metadata = {
     title: 'Victor Alaluf - Artist Portfolio',
@@ -33,11 +39,10 @@ export const metadata: Metadata = {
 };
 
 export const viewport: Viewport = {
-    themeColor: 'black',
+    themeColor: '#faf9f7',
     width: 'device-width',
     initialScale: 1,
     viewportFit: 'cover',
-    maximumScale: 1,
 };
 
 type RootLayoutProps = {
@@ -45,22 +50,28 @@ type RootLayoutProps = {
     params: Promise<{ lng: string }>;
 };
 
-const drawerWidth = 240;
-
 export default async function RootLayout({ children, params }: RootLayoutProps) {
     const { lng } = await params;
     const categories = getAllCategoriesData(lng);
-    const categoriesData = categories.map((category) => ({ name: category.name, slug: category.slug }));
+    const navCategories = categories.map(({ name, slug, image }) => ({ name, slug, image }));
+    // Server-side i18n helper (async function), not a React hook despite its name.
+    // eslint-disable-next-line react-hooks/rules-of-hooks
+    const { t } = await useTranslation(lng, 'nav');
     return (
-        <html lang={lng} dir={dir(lng)}>
-            <body className={lato.className}>
+        <html lang={lng} dir={dir(lng)} className={`${inter.variable} ${cormorant.variable}`}>
+            <body className="flex min-h-dvh flex-col">
                 <SerwistProvider>
                 <CookiesProviderWrapper>
-                    <SideDrawer lng={lng} categoriesData={categoriesData} drawerWidth={drawerWidth}>
-                        {children}
-                    </SideDrawer>
-                    <Footer drawerWidth={drawerWidth} lng={lng} />
-                    <ToastContainer />
+                    <a
+                        href="#main"
+                        className="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-[100] focus:rounded-md focus:bg-foreground focus:px-4 focus:py-2 focus:text-sm focus:text-background focus:shadow-lg"
+                    >
+                        {t('skipToContent')}
+                    </a>
+                    <SiteHeader lng={lng} categories={navCategories} />
+                    <main id="main" tabIndex={-1} className="relative flex-1 pt-(--header-height) focus:outline-none">{children}</main>
+                    <Footer lng={lng} />
+                    <Toaster />
                 </CookiesProviderWrapper>
                 </SerwistProvider>
                 <SpeedInsights />

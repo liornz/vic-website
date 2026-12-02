@@ -1,7 +1,7 @@
 ---
-title: "Lost Garden"
+title: "Jardín perdido"
 category: "Sculptures"
-materials: "Old Clock Box, Butterflies, Scissors, Threads"
+materials: "Caja de reloj antigua, mariposas, tijeras, hilos"
 measurements: "45cm x 80cm"
 year: "2015"
 mainImage: "lost-garden-tn.jpg"

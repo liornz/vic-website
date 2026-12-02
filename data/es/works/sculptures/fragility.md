@@ -1,7 +1,7 @@
 ---
-title: "Fragility"
+title: "Fragilidad"
 category: "Sculptures"
-materials: "Plaster and Bronze Cast"
+materials: "Yeso y fundición en bronce"
 measurements: "8cm x 8cm"
 year: "2010"
 mainImage: "fragility-tn.jpg"
@@ -10,5 +10,5 @@ images: "fragility-1.jpg/fragility-2.jpg"
 imageNames: ""
 ---
 
-Here the general appeal to the notion of fragility is supplemented with the contrast between the plaster vertebra and its bronze counterpart. A reference is made to the organic body, which at times of crisis needs to be reinforced by embedding non-organic pieces within the organic structure and by replacing living tissue with an artificial prosthesis. Despite our best intentions, the non-organic material is evident within the organic body. This work therefore concerns itself with giving evidence to those elements which are absent and with our attempt to cover up for those missing elements by using replacements, an attempt which, despite our best intentions, succeeds in achieving the exact opposite.
-Aside from the contrast between the materials used there is also an appeal to the contrast between classical bronze sculpture and the more modern use of plaster for the same purpose.
+Aquí, la alusión general a la noción de fragilidad se complementa con el contraste entre la vértebra de yeso y su contraparte de bronce. Se hace referencia al cuerpo orgánico, que en momentos de crisis necesita ser reforzado mediante la inserción de piezas no orgánicas dentro de la estructura orgánica y la sustitución del tejido vivo por una prótesis artificial. A pesar de nuestras mejores intenciones, el material no orgánico resulta evidente dentro del cuerpo orgánico. Esta obra se ocupa, por lo tanto, de poner en evidencia aquellos elementos que están ausentes y nuestro intento de disimular esas faltas mediante reemplazos, un intento que, a pesar de nuestras mejores intenciones, termina logrando exactamente lo contrario.
+Más allá del contraste entre los materiales empleados, hay también una alusión al contraste entre la escultura clásica en bronce y el uso más moderno del yeso con el mismo fin.

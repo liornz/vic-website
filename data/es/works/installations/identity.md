@@ -1,7 +1,7 @@
 ---
-title: "Identity"
+title: "Identidad"
 category: "Installations"
-materials: "Jerba (a sort of tea in Argentina)"
+materials: "Yerba mate"
 measurements: "150cm x 250cm"
 year: "2005"
 mainImage: "identity-tn.jpg"
@@ -10,5 +10,5 @@ images: "identity-1.jpg/identity-2.jpg/identity-3.jpg"
 imageNames: ""
 ---
 
-We can approach the issue of identity from two distinct aspects. We can focus on the individual, personal aspect of identity, which highlights the uniqueness of the individual in contrast to other human beings or we can focus on the social aspect, which highlights the shared aspects of identity, through which we become part of a community. From the social point of view we define ourselves as belonging to an ethnic group, a nationality, gender, as part of a shared ideology etc.
-This artwork attempts to combine the two points of view – the individual and the social. The Jerba plant is used to make Mate, a sort of tea that is common is some parts of South America. One usually drink it with friends and therefore as part of a group. However, the Jerba powder is used here to make the pattern of a fingerprint, which is a unique aspect of our identity.
+Podemos abordar la cuestión de la identidad desde dos aspectos distintos. Podemos centrarnos en el aspecto individual y personal de la identidad, que destaca la singularidad del individuo frente a otros seres humanos, o bien en el aspecto social, que pone de relieve los aspectos compartidos de la identidad, a través de los cuales pasamos a formar parte de una comunidad. Desde el punto de vista social, nos definimos como pertenecientes a un grupo étnico, a una nacionalidad, a un género, como parte de una ideología compartida, etc.
+Esta obra intenta conjugar ambos puntos de vista – el individual y el social. Con la planta de yerba mate se prepara el mate, una especie de té muy difundido en algunas regiones de Sudamérica. Por lo general se toma con amigos y, por lo tanto, como parte de un grupo. Sin embargo, aquí la yerba se utiliza para formar el dibujo de una huella dactilar, que es un aspecto único de nuestra identidad.

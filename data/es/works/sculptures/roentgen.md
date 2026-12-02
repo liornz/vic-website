@@ -1,7 +1,7 @@
 ---
-title: "Roentgen"
+title: "Röntgen"
 category: "Sculptures"
-materials: "Layers of Paper, Ink Drawing on Fabric"
+materials: "Capas de papel, dibujo en tinta sobre tela"
 measurements: "20cm x 95cm"
 year: "2015"
 mainImage: "roentgen-tn.jpg"

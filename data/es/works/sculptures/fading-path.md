@@ -1,7 +1,7 @@
 ---
-title: "Fading Path"
+title: "Camino que se desvanece"
 category: "Sculptures"
-materials: "Old Wood, Felt, Parts of Old Clocks"
+materials: "Madera vieja, fieltro, piezas de relojes antiguos"
 measurements: "15cm x 15cm x 72cm"
 year: "2014"
 mainImage: "fading-path-tn.jpg"

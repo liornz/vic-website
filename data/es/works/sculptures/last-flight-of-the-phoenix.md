@@ -1,7 +1,7 @@
 ---
-title: "Last Flight of the Phoenix"
+title: "El último vuelo del fénix"
 category: "Sculptures"
-materials: "Old Violin Box, Butterflies, Plaster Vertebras"
+materials: "Estuche de violín antiguo, mariposas, vértebras de yeso"
 measurements: "30cm x 120cm"
 year: "2015"
 mainImage: "phoenix-tn.jpg"

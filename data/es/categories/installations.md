@@ -1,5 +1,5 @@
 ---
-name: 'Installations'
+name: 'Instalaciones'
 image: 'works-installations.jpg'
 blurDataURL: ''
 ---

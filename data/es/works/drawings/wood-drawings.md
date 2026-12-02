@@ -1,12 +1,12 @@
 ---
-title: 'Wood Drawings'
+title: "Dibujos sobre madera"
 category: 'drawings'
-materials: 'Ink drawings on wood'
+materials: "Dibujos en tinta sobre madera"
 measurements: '50cm x 50cm'
 year: '2014'
 mainImage: 'wood-tn.jpg'
 blurDataURL: ''
 images: 'wood-1.jpg/wood-2.jpg/wood-3.jpg/wood-4.jpg/wood-5.jpg/wood-6.jpg'
-imageNames: 'Wood 1/Broken Time/Genesis 1/Wood 4/Wood 5/Wood 6'
+imageNames: "Madera 1/Tiempo roto/Génesis 1/Madera 4/Madera 5/Madera 6"
 ---
-The material used in this work comes from wood used in scaffolding in construction sites and it bears the feeling of bringing something back to life. It implies the use of support to hold something in place and also the process of regeneration that is associated with the renovation of a building and also with giving this piece of wood a new life. 
+El material utilizado en esta obra proviene de la madera de andamios de obras en construcción y transmite la sensación de devolverle la vida a algo. Alude al uso de un soporte para sostener algo en su lugar y, también, al proceso de regeneración asociado tanto a la renovación de un edificio como al hecho de darle a este trozo de madera una nueva vida.

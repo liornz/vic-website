@@ -1,7 +1,7 @@
 ---
-title: "Shadow"
+title: "Sombra"
 category: "Installations"
-materials: "Drawing on Collected Pieces of Furniture"
+materials: "Dibujo sobre muebles recolectados"
 measurements: "60cm - 200cm"
 year: "2008"
 mainImage: "shadow-tn.jpg"

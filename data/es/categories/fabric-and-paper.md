@@ -1,5 +1,5 @@
 ---
-name: 'Fabric and Paper'
+name: 'Tela y papel'
 image: 'works-fabric-and-paper.jpg'
 blurDataURL: ''
 ---

@@ -1,7 +1,7 @@
 ---
-title: "Secretion"
+title: "Secreción"
 category: "Installations"
-materials: "Ceramics, latex and aluminium"
+materials: "Cerámica, látex y aluminio"
 measurements: "40cm x 200cm"
 year: "2007"
 mainImage: "secretion-tn.jpg"
@@ -10,4 +10,4 @@ images: "secretion-1.jpg/secretion-2.jpg/secretion-3.jpg/secretion-4.jpg"
 imageNames: ""
 ---
 
-This work is based on a unique ceramic object that is intended to reflect the fragility and layers of the human body. The ceramic object is penetrated by a metal rode and there is an implicit reference to the insertion of needles or other medical objects into the human tissue. The latex makes reference to the deterioration of the skin and pain.
+Esta obra se basa en un objeto cerámico único, concebido para reflejar la fragilidad y las capas del cuerpo humano. El objeto cerámico está atravesado por una varilla metálica, y hay una referencia implícita a la inserción de agujas u otros objetos médicos en el tejido humano. El látex alude al deterioro de la piel y al dolor.

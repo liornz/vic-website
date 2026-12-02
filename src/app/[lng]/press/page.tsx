@@ -1,15 +1,19 @@
-import Press from "@/components/press-page/press";
-import { Metadata } from "next";
+import type { Metadata } from 'next';
+import { useTranslation } from '@/app/i18n';
+import Press from '@/components/press-page/press';
 
-
-export const metadata: Metadata = {
-	title: 'Victor Alaluf - Press Page',
-	description:
-	'Artwork Portfolio of Victor Alaluf - Press Articles Page',
+interface Props {
+  params: Promise<{ lng: string }>;
 }
 
-const PressPage: React.FC = () => {
-  return <Press />;
-};
+export async function generateMetadata({ params }: Props): Promise<Metadata> {
+  const { lng } = await params;
+  // eslint-disable-next-line react-hooks/rules-of-hooks
+  const { t } = await useTranslation(lng, 'press');
+  return { title: t('meta-title'), description: t('meta-description') };
+}
 
-export default PressPage;
+export default async function PressPage({ params }: Props) {
+  const { lng } = await params;
+  return <Press lng={lng} />;
+}

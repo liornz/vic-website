@@ -1,7 +1,7 @@
 ---
-title: "Deadly Beauty"
+title: "Belleza mortal"
 category: "Sculptures"
-materials: "Gold Covered Skull and Butterflies"
+materials: "Calavera recubierta de oro y mariposas"
 measurements: "30cm x 40cm"
 year: "2014"
 mainImage: "deadly-beauty-tn.jpg"
@@ -10,4 +10,4 @@ images: "deadly-beauty-1.jpg/deadly-beauty-2.jpg/deadly-beauty-3.jpg/deadly-beau
 imageNames: ""
 ---
 
-The work represents a modern attempt to deal with the traditional notion of vanity, which has a long history in art. It therefore refers to the contrast between the notions of beauty and decay. The image of the golden skull combines the notions of on the one hand death and on the other hand beauty and luxury. The butterflies represent the circle of life and the bitter realization that life is short, fragile but nevertheless priceless.
+La obra representa un intento moderno de abordar la noción tradicional de vanitas, que tiene una larga historia en el arte. Remite, por lo tanto, al contraste entre las nociones de belleza y decadencia. La imagen de la calavera dorada combina, por un lado, la noción de muerte y, por otro, las de belleza y lujo. Las mariposas representan el ciclo de la vida y la amarga toma de conciencia de que la vida es breve, frágil y, sin embargo, invaluable.

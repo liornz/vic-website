@@ -1,4 +1,4 @@
-import Hero from '@/components/home-page/hero';
+import About from '@/components/home-page/about';
 import VideoOpening from '@/components/home-page/video-opening';
 
 export default async function Page({ params }: { params: Promise<{ lng: string }> }) {
@@ -6,8 +6,11 @@ export default async function Page({ params }: { params: Promise<{ lng: string }
 
   return (
     <>
-      <VideoOpening />
-      <Hero lng={lng} />
+      {/* Pull the video up under the transparent header. */}
+      <div className="-mt-(--header-height)">
+        <VideoOpening />
+      </div>
+      <About lng={lng} />
     </>
   );
 }

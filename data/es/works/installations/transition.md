@@ -1,7 +1,7 @@
 ---
-title: "Transition"
+title: "Transición"
 category: "Installations"
-materials: "Ceramics and Hier Braids"
+materials: "Cerámica y trenzas de cabello"
 measurements: "30cm x 250cm"
 year: "2007"
 mainImage: "transition-tn.jpg"
@@ -10,4 +10,4 @@ images: "transition-1.jpg/transition-2.jpg/transition-3.jpg"
 imageNames: ""
 ---
 
-This work is based on a unique ceramic object that is intended to reflect the fragility and layers of the human body. The ceramic object is held by a rope made of braided human hair. There is here reference to the contrast between the heavy and the light and the instability of an object held by a thin thread. An implicit reference is made to the fragility and sensibility of life.
+Esta obra se basa en un objeto cerámico único, concebido para reflejar la fragilidad y las capas del cuerpo humano. El objeto cerámico está sostenido por una cuerda hecha de cabello humano trenzado. Hay aquí una referencia al contraste entre lo pesado y lo ligero, y a la inestabilidad de un objeto sostenido por un hilo delgado. Se hace una referencia implícita a la fragilidad y la sensibilidad de la vida.

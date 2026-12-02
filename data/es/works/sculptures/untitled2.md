@@ -1,7 +1,7 @@
 ---
-title: "Untitled"
+title: "Sin título"
 category: "Sculptures"
-materials: "Brokem Plate, Cotton Threads, Blood"
+materials: "Plato roto, hilos de algodón, sangre"
 measurements: "25cm x 25cm"
 year: "2015"
 mainImage: "untitled2-tn.jpg"

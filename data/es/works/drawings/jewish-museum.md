@@ -1,7 +1,7 @@
 ---
-title: "Drawings for the Jewish Museum Berlin"
+title: "Dibujos para el Museo Judío de Berlín"
 category: "drawings"
-materials: "Drawings on paper"
+materials: "Dibujos sobre papel"
 measurements: "20cm x 20cm"
 year: "2015"
 mainImage: "jmb-tn.jpg"
