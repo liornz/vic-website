@@ -2,7 +2,7 @@ import { FaFacebookF, FaInstagram } from 'react-icons/fa';
 import { cn } from '@/lib/utils';
 
 export const socialLinks = [
-  { name: 'Instagram', href: 'https://www.instagram.com/alalufvictor.sinfronteras/', Icon: FaInstagram },
+  { name: 'Instagram', href: 'https://www.instagram.com/victoralalufart/', Icon: FaInstagram },
   { name: 'Facebook', href: 'https://www.facebook.com/victor.alaluf', Icon: FaFacebookF },
 ];
 
