@@ -1,9 +1,9 @@
 'use client';
 import { useTransition, type FormEvent } from 'react';
-import { Mail } from 'lucide-react';
+import { Loader2, Mail } from 'lucide-react';
 import { toast } from 'sonner';
-import { useTranslation } from '../../app/i18n/client';
-import SubmitButton from './button';
+import { createT, type Messages } from '@/app/i18n/t';
+import { Button } from '@/components/ui/button';
 import { contact } from '@/actions/contact';
 import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
@@ -13,11 +13,12 @@ import SocialLinks from '@/components/layout/social-links';
 const EMAIL = 'vicalaluf@gmail.com';
 
 type Props = {
-  lng: string;
+  /** 'contact' namespace strings, loaded on the server. */
+  messages: Messages;
 };
 
-export default function Contact({ lng }: Props) {
-  const { t } = useTranslation(lng, 'contact');
+export default function Contact({ messages }: Props) {
+  const t = createT(messages);
   const [pending, startTransition] = useTransition();
 
   // onSubmit (not <form action>) so fields aren't auto-reset when the server returns an error.
@@ -74,7 +75,10 @@ export default function Contact({ lng }: Props) {
             <Textarea id="message" name="message" required minLength={5} maxLength={5000} rows={6} className="min-h-36" />
           </div>
           <div className="flex justify-end">
-            <SubmitButton lng={lng} pending={pending} />
+            <Button type="submit" size="lg" disabled={pending} aria-busy={pending} className="w-full sm:w-auto sm:min-w-36">
+              {pending && <Loader2 className="animate-spin" aria-hidden />}
+              {pending ? t('submitting') : t('button')}
+            </Button>
           </div>
         </form>
       </div>

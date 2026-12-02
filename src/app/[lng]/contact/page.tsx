@@ -2,6 +2,7 @@ import React from 'react';
 import Contact from '../../../components/contact-page/contact';
 import { Metadata } from 'next';
 import { useTranslation } from '@/app/i18n';
+import { getMessages } from '@/app/i18n/messages';
 
 interface Props {
   params: Promise<{ lng: string }>;
@@ -16,7 +17,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 
 const ContactPage: React.FC<Props> = async (props) => {
   const { lng } = await props.params;
-  return <Contact lng={lng} />;
+  return <Contact messages={await getMessages(lng, 'contact')} />;
 };
 
 export default ContactPage;

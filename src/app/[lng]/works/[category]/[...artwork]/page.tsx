@@ -3,6 +3,7 @@ import { notFound } from 'next/navigation';
 import React from 'react';
 import { getPlaiceholder } from 'plaiceholder';
 import { Metadata } from 'next';
+import { getMessages } from '@/app/i18n/messages';
 import ReactMarkdown from 'react-markdown';
 import { excerpt } from '@/lib/excerpt';
 import Artwork from '@/components/works/single-artwork-page/artwork';
@@ -72,6 +73,8 @@ const SingleDestinationPage: React.FC<Props> = async (props) => {
       initialIndex={imageIndex}
       categoryName={categoryName}
       lng={lng}
+      messages={await getMessages(lng, 'common')}
+      worksLabel={(await getMessages(lng, 'nav')).works}
       body={fileData.content.trim() ? <ReactMarkdown>{fileData.content}</ReactMarkdown> : undefined}
     />
   );

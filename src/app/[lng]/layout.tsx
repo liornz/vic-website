@@ -2,6 +2,7 @@ import { SpeedInsights } from '@vercel/speed-insights/next';
 import { dir } from 'i18next';
 import type { Metadata, Viewport } from 'next';
 import { Cormorant_Garamond, Inter } from 'next/font/google';
+import { getMessages } from '@/app/i18n/messages';
 import { useTranslation } from '../i18n';
 import { languages } from '../i18n/settings';
 import './globals.css';
@@ -12,7 +13,6 @@ export async function generateStaticParams() {
 
 import Footer from '@/components/footer/footer';
 import SiteHeader from '@/components/layout/site-header';
-import CookiesProviderWrapper from '@/components/providers/cookies-provider';
 import { SerwistProvider } from '@/components/providers/serwist-provider';
 import { getAllCategoriesData } from '@/utils/data-utils';
 import { Toaster } from '@/components/ui/sonner';
@@ -62,18 +62,16 @@ export default async function RootLayout({ children, params }: RootLayoutProps) 
         <html lang={lng} dir={dir(lng)} className={`${inter.variable} ${cormorant.variable}`}>
             <body className="flex min-h-dvh flex-col">
                 <SerwistProvider>
-                <CookiesProviderWrapper>
                     <a
                         href="#main"
                         className="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-[100] focus:rounded-md focus:bg-foreground focus:px-4 focus:py-2 focus:text-sm focus:text-background focus:shadow-lg"
                     >
                         {t('skipToContent')}
                     </a>
-                    <SiteHeader lng={lng} categories={navCategories} />
+                    <SiteHeader lng={lng} categories={navCategories} messages={await getMessages(lng, 'nav')} />
                     <main id="main" tabIndex={-1} className="relative flex-1 pt-(--header-height) focus:outline-none">{children}</main>
                     <Footer lng={lng} />
                     <Toaster />
-                </CookiesProviderWrapper>
                 </SerwistProvider>
                 <SpeedInsights />
             </body>

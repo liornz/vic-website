@@ -23,13 +23,9 @@ export function proxy(req: NextRequest) {
     return NextResponse.redirect(new URL(`/${lng}${req.nextUrl.pathname}`, req.url));
   }
 
-  if (req.headers.has('referer')) {
-    const refererUrl = new URL(req.headers.get('referer') ?? '');
-    const lngInReferer = languages.find((l) => refererUrl.pathname.startsWith(`/${l}`));
-    const response = NextResponse.next();
-    if (lngInReferer) response.cookies.set(cookieName, lngInReferer);
-    return response;
-  }
-
-  return NextResponse.next();
+  // Remember the language of the page being viewed, for the redirect above on later visits.
+  const response = NextResponse.next();
+  const lngInPath = languages.find((l) => req.nextUrl.pathname.startsWith(`/${l}`));
+  if (lngInPath && req.cookies.get(cookieName)?.value !== lngInPath) response.cookies.set(cookieName, lngInPath, { path: '/' });
+  return response;
 }

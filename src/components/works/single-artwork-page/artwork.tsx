@@ -3,7 +3,7 @@
 import * as React from 'react';
 import Link from 'next/link';
 import { ChevronRightIcon } from 'lucide-react';
-import { useTranslation } from '@/app/i18n/client';
+import { createT, type Messages } from '@/app/i18n/t';
 import { localeHref } from '@/lib/utils';
 import type { artwork } from '@/types/types';
 import ArtworkGallery, { type GalleryImage } from './artwork-gallery';
@@ -14,6 +14,10 @@ interface Props {
   initialIndex: number;
   categoryName: string;
   lng: string;
+  /** 'common' namespace strings, loaded on the server. */
+  messages: Messages;
+  /** Breadcrumb label for the works index. */
+  worksLabel: string;
   /** Artwork text, rendered on the server so react-markdown stays out of the client bundle. */
   body?: React.ReactNode;
 }
@@ -21,9 +25,8 @@ interface Props {
 const stripExt = (file: string) => file.replace(/\.(jpe?g|png|jfif)$/i, '');
 const capitalize = (s: string) => s.charAt(0).toUpperCase() + s.slice(1);
 
-export default function Artwork({ artwork, images, initialIndex, categoryName, lng, body }: Props) {
-  const { t } = useTranslation(lng, 'common');
-  const { t: tNav } = useTranslation(lng, 'nav');
+export default function Artwork({ artwork, images, initialIndex, categoryName, lng, messages, worksLabel, body }: Props) {
+  const t = createT(messages);
   const [selected, setSelected] = React.useState(initialIndex);
 
   const imageFiles = artwork.images.split('/');
@@ -50,7 +53,7 @@ export default function Artwork({ artwork, images, initialIndex, categoryName, l
           <ol className="m-0 flex list-none flex-wrap items-center gap-1.5 p-0 text-xs font-medium tracking-[0.16em] text-muted-foreground uppercase">
             <li>
               <Link href={localeHref(lng, '/works')} className="transition-colors hover:text-foreground">
-                {tNav('works')}
+                {worksLabel}
               </Link>
             </li>
             <li aria-hidden>
