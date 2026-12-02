@@ -1,5 +1,5 @@
 ---
-title: "Falling Angle"
+title: "Falling Angel"
 category: "Sculptures"
 materials: "Glass Object with Feathers"
 measurements: "25cm x 18cm x 80cm"

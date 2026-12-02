@@ -22,12 +22,12 @@
  "en/drawings/jewish-museum": {
   "status": "new",
   "original": "",
-  "note": "PLEASE CHECK: I don't know the context of the commission or exhibition. The reading (fire, loss, survival) is based only on the burned edges and the title."
+  "note": "Confirmed by you."
  },
  "es/drawings/jewish-museum": {
   "status": "new",
   "original": "",
-  "note": "PLEASE CHECK: I don't know the context of the commission or exhibition. The reading (fire, loss, survival) is based only on the burned edges and the title."
+  "note": "Confirmed by you."
  },
  "en/drawings/lid-drawings": {
   "status": "new",
@@ -52,12 +52,12 @@
  "en/drawings/shadow": {
   "status": "new",
   "original": "",
-  "note": "Links this series to the installation 'Shadow' (2009). Remove that sentence if they aren't related."
+  "note": "Confirmed: related to the Shadow installation."
  },
  "es/drawings/shadow": {
   "status": "new",
   "original": "",
-  "note": "Links this series to the installation 'Shadow' (2009). Remove that sentence if they aren't related."
+  "note": "Confirmed: related to the Shadow installation."
  },
  "en/installations/descalso": {
   "status": "new",
@@ -72,22 +72,22 @@
  "en/installations/fallen-leaves": {
   "status": "new",
   "original": "",
-  "note": "PLEASE CHECK: the patches look like Hebrew names plus ID-style numbers, so I read the work as a memorial. If it commemorates specific people (e.g. fallen soldiers), it should say so."
+  "note": "Confirmed: general memorial."
  },
  "es/installations/fallen-leaves": {
   "status": "new",
   "original": "",
-  "note": "PLEASE CHECK: the patches look like Hebrew names plus ID-style numbers, so I read the work as a memorial. If it commemorates specific people (e.g. fallen soldiers), it should say so."
+  "note": "Confirmed: general memorial."
  },
  "en/installations/inner-compass": {
   "status": "new",
   "original": "",
-  "note": "PLEASE CHECK how the sensor works: whose heartbeat it reads and how the light responds. I inferred it from the materials list."
+  "note": "Confirmed."
  },
  "es/installations/inner-compass": {
   "status": "new",
   "original": "",
-  "note": "PLEASE CHECK how the sensor works: whose heartbeat it reads and how the light responds. I inferred it from the materials list."
+  "note": "Confirmed."
  },
  "en/installations/shadow": {
   "status": "new",
@@ -122,12 +122,13 @@
  "en/sculptures/falling-angle": {
   "status": "new",
   "original": "",
-  "note": "PLEASE CHECK the title: 'Falling Angle' looks like a typo for 'Falling Angel'. The text assumes 'angel'. I haven't changed the title."
+  "note": "Title confirmed as Angel.",
+  "meta": "Falling Angle → Falling Angel (URL slug unchanged)"
  },
  "es/sculptures/falling-angle": {
   "status": "new",
   "original": "",
-  "note": "PLEASE CHECK the title: 'Falling Angle' looks like a typo for 'Falling Angel'. The text assumes 'angel'. I haven't changed the title."
+  "note": "Title confirmed as Angel."
  },
  "en/sculptures/golden-flavor": {
   "status": "new",
@@ -223,13 +224,13 @@
  "en/video-art/trust": {
   "status": "new",
   "original": "",
-  "note": "PLEASE CHECK: based on a single still image only.",
+  "note": "Confirmed.",
   "meta": "Minuets → Minutes"
  },
  "es/video-art/trust": {
   "status": "new",
   "original": "",
-  "note": "PLEASE CHECK: based on a single still image only."
+  "note": "Confirmed."
  },
  "en/drawings/ink-drawings-big": {
   "status": "changed",
