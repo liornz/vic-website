@@ -1,4 +1,4 @@
-import Hero from '@/components/home-page/hero';
+import About from '@/components/home-page/about';
 import VideoOpening from '@/components/home-page/video-opening';
 
 export default async function Page({ params }: { params: Promise<{ lng: string }> }) {
@@ -10,7 +10,7 @@ export default async function Page({ params }: { params: Promise<{ lng: string }
       <div className="-mt-(--header-height)">
         <VideoOpening />
       </div>
-      <Hero lng={lng} />
+      <About lng={lng} />
     </>
   );
 }

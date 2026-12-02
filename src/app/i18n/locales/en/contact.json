@@ -1,9 +1,12 @@
 {
-  "title": "Contact Me",
-  "email": "Your Email",
-  "name": "Your Name",
-  "message": "Your Message",
-  "button": "Submit",
+  "title": "Get in touch",
+  "intro": "For inquiries about artworks, commissions or exhibitions, send a message and I'll get back to you soon.",
+  "orEmail": "Or write directly to",
+  "email": "Your email",
+  "name": "Your name",
+  "message": "Your message",
+  "button": "Send message",
+  "submitting": "Sending…",
   "invalid": "Please enter valid inputs!",
   "success": "Your message has been sent successfully!",
   "failed": "Sorry, your message could not be sent. Please try again later or email vicalaluf@gmail.com."

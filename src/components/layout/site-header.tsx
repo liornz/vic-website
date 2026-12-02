@@ -75,9 +75,9 @@ export default function SiteHeader({ lng, categories }: Props) {
     setMenuOpen(false);
   }
 
-  // Home opens on a full-bleed video: let the header float over it until scrolled.
-  const isHome = pathname === `/${lng}`;
-  const overHero = isHome && !scrolled;
+  // Home (video) and category pages (image hero) open full-bleed: float the header over them until scrolled.
+  const hasHero = pathname === `/${lng}` || new RegExp(`^/${lng}/works/[^/]+/?$`).test(pathname);
+  const overHero = hasHero && !scrolled;
 
   const isActive = (path: string) => {
     const href = localeHref(lng, path);

@@ -2,9 +2,11 @@
 
 import { useEffect } from 'react';
 import { usePathname } from 'next/navigation';
+import { RotateCcwIcon } from 'lucide-react';
 import en from '../i18n/locales/en/error.json';
 import es from '../i18n/locales/es/error.json';
-import styles from './error.module.scss';
+import { Button } from '@/components/ui/button';
+import StatusMessage from '@/components/layout/status-message';
 
 // Same approach as not-found.tsx: texts imported directly, language read from the URL.
 const texts: Record<string, typeof en> = { en, es };
@@ -18,13 +20,11 @@ export default function Error({ error, reset }: { error: Error; reset: () => voi
   }, [error]);
 
   return (
-    <div className={styles.container}>
-      <div className={styles.section}>
-        <h1 className={styles.title}>{t.title}</h1>
-      </div>
-      <button className={styles.button} onClick={() => reset()}>
+    <StatusMessage title={t.title}>
+      <Button size="lg" onClick={() => reset()}>
+        <RotateCcwIcon />
         {t.tryAgain}
-      </button>
-    </div>
+      </Button>
+    </StatusMessage>
   );
 }

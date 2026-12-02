@@ -14,9 +14,7 @@ import SiteHeader from '@/components/layout/site-header';
 import CookiesProviderWrapper from '@/components/providers/cookies-provider';
 import { SerwistProvider } from '@/components/providers/serwist-provider';
 import { getAllCategoriesData } from '@/utils/data-utils';
-import { ToastContainer } from 'react-toastify';
-import 'react-toastify/dist/ReactToastify.css';
-import '../../../styles/globals.scss';
+import { Toaster } from '@/components/ui/sonner';
 
 const inter = Inter({ subsets: ['latin'], variable: '--font-inter', display: 'swap' });
 const cormorant = Cormorant_Garamond({
@@ -63,7 +61,7 @@ export default async function RootLayout({ children, params }: RootLayoutProps) 
                     <SiteHeader lng={lng} categories={navCategories} />
                     <main className="relative flex-1 pt-(--header-height)">{children}</main>
                     <Footer lng={lng} />
-                    <ToastContainer />
+                    <Toaster />
                 </CookiesProviderWrapper>
                 </SerwistProvider>
                 <SpeedInsights />

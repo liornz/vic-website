@@ -56,3 +56,20 @@ export function artworkExists(category: string, locale: string, artwork: string)
     getFileNamesPerCategory(category, locale).some((fileName) => stripMd(fileName) === artwork)
   );
 }
+
+export interface CvEntry {
+  year: number | string;
+  text: string;
+}
+
+export interface CvSection {
+  title: string;
+  entries: CvEntry[];
+}
+
+// Bio = markdown body, CV = frontmatter `cv` list.
+export function getAboutData(locale: string) {
+  const fileContent = fs.readFileSync(path.join(process.cwd(), 'data', lang(locale), 'about.md'), 'utf-8');
+  const { data, content } = matter(fileContent);
+  return { cv: (data.cv ?? []) as CvSection[], bio: content };
+}

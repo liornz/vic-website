@@ -1,192 +1,127 @@
-import { embedSlug, pressEmbeds, pressImages } from './press-items';
-import styles from './press.module.scss';
 import Link from 'next/link';
+import { ArrowRightIcon, ArrowUpRightIcon } from 'lucide-react';
+import { useTranslation } from '@/app/i18n';
+import { localeHref } from '@/lib/utils';
+import { formatPressDate, pressGroups, type PressArticle, type PressExhibition } from './press-data';
 
-const Press: React.FC = () => {
+type Props = { lng: string };
+
+const labelClass = 'text-xs font-medium tracking-[0.16em] text-muted-foreground uppercase';
+
+export default async function Press({ lng }: Props) {
+  // eslint-disable-next-line react-hooks/rules-of-hooks
+  const { t } = await useTranslation(lng, 'press');
+
   return (
-    <div className={styles.main}>
-      <h1 className={styles.header}>German</h1>
-      <section className={styles.section}>
-        <h3>Vanitas, Bernheimer Contemporary. München, Septenber 2014:</h3>
-        <ul>
-          <li>
-            <Link href={`/press/${embedSlug(pressEmbeds.muenchenArchitektur)}`}>
-              <p>München Architektur Online Magazin - Sept. 2014</p>
-            </Link>
-          </li>
-          <li>
-            <Link href="/articles/ArtInvestor_12_14.pdf">
-              <p>Art Investor Magazin - Sept. 2014</p>
-            </Link>
-          </li>
-          <li>
-            <Link href={`/press/${pressImages.abendzeitung}`}>
-              <p>Münchner Abendzeitung - Sept. 2014</p>
-            </Link>
-          </li>
-          <li>
-            <Link
-              href={`/press/${embedSlug(pressEmbeds.faz)}`}
-            >
-              <p>Frankfurter Allgemeine Zeitung - 12, Sept. 2014</p>
-            </Link>
-          </li>
-          <li>
-            <a
-              href="https://www.welt.de/print/die_welt/kultur/article132206370/Muenchner-Materialismus.html"
-              target="_blank"
-              rel="noreferrer"
-            >
-              <p>Die Welt - 13, Sept. 2014</p>
-            </a>
-          </li>
-          <li>
-            <a
-              href="https://www.handelsblatt.com/arts_und_style/kunstmarkt/galerienrundgang-muenchen-kreative-demonstranten/10704832-all.html"
-              target="_blank"
-              rel="noreferrer"
-            >
-              <p>Handelsblatt - 15, Sept. 2014</p>
-            </a>
-          </li>
-          <li>
-            <Link href={`/press/${embedSlug(pressEmbeds.mucbook)}`}>
-              <p>MUCBOOK - 15, Sept. 2014</p>
-            </Link>
-          </li>
-          <li>
-            <a href="https://www.tabularasamagazin.de/vanitas-contemporary-art-in-der-galerie-bernheimer/" target="_blank" rel="noreferrer">
-              <p>tabularasa - Zeitung für Gesellschaft & Kultur - 24, Sept. 2014</p>
-            </a>
-          </li>
-          <li>
-            <Link
-              href={`/press/${embedSlug(pressEmbeds.exklusivMuenchen)}`}
-            >
-              <p>Exklusiv München - 13, Dec. 2014</p>
-            </Link>
-          </li>
-        </ul>
-      </section>
-      <section className={styles.section}>
-        <h3>WHO CARES Exhibition, Bernheimer Contemporary. Berlin, July 2015:</h3>
-        <ul>
-          <li>
-            <a href="https://www.gallerytalk.net/die-metamorphose-des-victor-alaluf/" target="_blank" rel="noreferrer">
-              <p>gallerytalk.net - 26, Nov. 2015</p>
-            </a>
-          </li>
-          <li>
-            <Link 
-            href={`/press/${embedSlug(pressEmbeds.exberliner)}`}
-            >
-              <p>EXBERLINER - July, 2015</p>
-            </Link>
-          </li>
-        </ul>
-      </section>
-      <section className={styles.section}>
-        <h3>Jüdisches Museum Berlin</h3>
-        <ul>
-          <li>
-            <a href="https://www.handelszeitung.ch/panorama/kunstautomat-auf-knopfdruck-kunst" target="_blank" rel="noreferrer">
-              <p>BILANZ - 20, August, 2014</p>
-            </a>
-          </li>
-          <li>
-            <a href="https://www.jmberlin.de/blog/2015/03/barfuss-im-dunkeln/" target="_blank" rel="noreferrer">
-              <p>Barfus im Dunkeln - 1, March, 2015</p>
-            </a>
-          </li>
-        </ul>
-      </section>
-      <h1 className={styles.header}>English</h1>
-      <section className={styles.section}>
-        <h3>Vanitas Exhibition, Bernheimer Contemporary. München, Septenber 2014:</h3>
-        <ul>
-          <li>
-            <Link
-              href={`/press/${embedSlug(pressEmbeds.watchFineArts)}`}
-            >
-              <p>Watch Fine Arts London - 14, Sept. 2014</p>
-            </Link>
-          </li>
-          <li>
-            <Link 
-            href={`/press/${embedSlug(pressEmbeds.fluctibus)}`}
-            >
-              <p>The fluctibus magazine - 11, Sept. 2014</p>
-            </Link>
-          </li>
-          <li>
-            <Link href={`/press/${pressImages.artNews}`}>
-              <p>The Art Newspaper - Nov. 2014</p>
-            </Link>
-          </li>
-          <li>
-            <a href="https://www.jmberlin.de/blog-en/2015/03/barefoot-in-the-dark/" target="_blank" rel="noreferrer">
-              <p>Barefoot in the Dark - 1, March, 2015</p>
-            </a>
-          </li>
-        </ul>
-      </section>
-      <section className={styles.section}>
-        <h3>WHO CARES Exhibition, Bernheimer Contemporary. Berlin, July 2015:</h3>
-        <ul>
-          <li>
-            <Link 
-            href={`/press/${embedSlug(pressEmbeds.mystylery)}`}
-            >
-              <p>My Mistery - 23, July, 2015</p>
-            </Link>
-          </li>
-        </ul>
-      </section>
-      <section className={styles.section}>
-        <h3>THE TASTE OF ADICTION, Bernheimer Contemporary. Berlin, July 2015:</h3>
-        <ul>
-          <li>
-            <a href="http://lodownmagazine.com/pulse/taste-addiction" target="_blank" rel="noreferrer">
-              <p>London Magazine - 3, Nov. 2015</p>
-            </a>
-          </li>
-        </ul>
-      </section>
-      <h1 className={styles.header}>Spanish</h1>
-      <section className={styles.section}>
-        <h3>Descalso en la Pscuridad - Museo Juan Yaparí, Posadas, Misiones, Aegentina</h3>
-        <ul>
-          <li>
-            <a href="https://cdn.elterritorio.com.ar/notaimpresa.aspx?c=7919885976373638" target="_blank" rel="noreferrer">
-              <p>El Territorio - 10, March 2013</p>
-            </a>
-          </li>
-          <li>
-            <a href="https://cdn.elterritorio.com.ar/notaimpresa.aspx?c=1107315940974202" target="_blank" rel="noreferrer">
-              <p>El Territorio - 16, March 2013</p>
-            </a>
-          </li>
-          <li>
-            <Link
-            href={`/press/${embedSlug(pressEmbeds.primeraEdicion)}`}
-            >
-              <p>Primera Edicíon - 14, March 2013</p>
-            </Link>
-          </li>
-        </ul>
-      </section>
-      <section className={styles.section}>
-        <h3>Other</h3>
-        <ul>
-          <li>
-            <a href="https://cdn.elterritorio.com.ar/notaimpresa.aspx?c=5040768954416006" target="_blank" rel="noreferrer">
-              <p>El Territorio - 7, March 2012</p>
-            </a>
-          </li>
-        </ul>
-      </section>
+    <div className="mx-auto max-w-5xl px-4 pt-10 pb-24 sm:px-6 lg:px-8 lg:pt-16">
+      <header className="mb-12 max-w-2xl lg:mb-16">
+        <h1 className="m-0 font-serif text-5xl font-medium tracking-tight sm:text-6xl">{t('title')}</h1>
+        <p className="mt-4 mb-0 text-base leading-relaxed text-muted-foreground sm:text-lg">{t('intro')}</p>
+      </header>
+
+      <div className="lg:grid lg:grid-cols-[10rem_1fr] lg:gap-12">
+        <nav aria-label={t('groups-nav')} className="mb-10 lg:mb-0">
+          <ul className="m-0 flex list-none gap-5 p-0 lg:sticky lg:top-[calc(var(--header-height)+2.5rem)] lg:flex-col lg:gap-3">
+            {pressGroups.map(({ id }) => (
+              <li key={id}>
+                <a href={`#${id}`} className={`${labelClass} transition-colors hover:text-foreground`}>
+                  {t(`group-${id}`)}
+                </a>
+              </li>
+            ))}
+          </ul>
+        </nav>
+
+        <div className="space-y-16">
+          {pressGroups.map((group) => (
+            <section key={group.id} id={group.id} aria-labelledby={`${group.id}-heading`} className="scroll-mt-8">
+              <h2 id={`${group.id}-heading`} className={`m-0 mb-6 flex items-center gap-4 ${labelClass}`}>
+                {t(`group-${group.id}`)}
+                <span aria-hidden className="h-px flex-1 bg-border" />
+              </h2>
+              <div className="space-y-6">
+                {group.exhibitions.map((ex, i) => (
+                  <Exhibition key={i} lng={lng} exhibition={ex} fallbackTitle={t('other')} newTab={t('new-tab')} />
+                ))}
+              </div>
+            </section>
+          ))}
+        </div>
+      </div>
     </div>
   );
-};
+}
 
-export default Press;
+function Exhibition({
+  lng,
+  exhibition,
+  fallbackTitle,
+  newTab,
+}: {
+  lng: string;
+  exhibition: PressExhibition;
+  fallbackTitle: string;
+  newTab: string;
+}) {
+  const meta = [
+    exhibition.venue,
+    exhibition.place,
+    exhibition.date && formatPressDate(lng, exhibition.date),
+  ].filter(Boolean);
+
+  return (
+    <article className="overflow-hidden rounded-lg border bg-card">
+      <header className="px-5 pt-5 pb-4 sm:px-6">
+        <h3 className="m-0 font-serif text-2xl leading-tight font-medium">{exhibition.title ?? fallbackTitle}</h3>
+        {meta.length > 0 && <p className="mt-1 mb-0 text-sm text-muted-foreground">{meta.join(' · ')}</p>}
+      </header>
+      <ul className="m-0 list-none divide-y border-t p-0">
+        {exhibition.articles.map((article) => (
+          <li key={`${article.outlet}-${article.date}`}>
+            <ArticleRow lng={lng} article={article} newTab={newTab} />
+          </li>
+        ))}
+      </ul>
+    </article>
+  );
+}
+
+const rowClass =
+  'group flex items-center gap-4 px-5 py-3.5 transition-colors hover:bg-muted focus-visible:bg-muted focus-visible:outline-none sm:px-6';
+
+function ArticleRow({ lng, article, newTab }: { lng: string; article: PressArticle; newTab: string }) {
+  const content = (
+    <>
+      <span className="min-w-0 flex-1 font-medium">{article.outlet}</span>
+      <time dateTime={article.date} className="shrink-0 text-sm text-muted-foreground tabular-nums">
+        {formatPressDate(lng, article.date)}
+      </time>
+      {article.kind === 'external' ? (
+        <ArrowUpRightIcon
+          aria-hidden
+          className="size-4 shrink-0 text-muted-foreground transition-[color,transform] group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-brand"
+        />
+      ) : (
+        <ArrowRightIcon
+          aria-hidden
+          className="size-4 shrink-0 text-muted-foreground transition-[color,transform] group-hover:translate-x-0.5 group-hover:text-brand"
+        />
+      )}
+    </>
+  );
+
+  if (article.kind === 'internal') {
+    return (
+      <Link href={localeHref(lng, `/press/${article.slug}`)} className={rowClass}>
+        {content}
+      </Link>
+    );
+  }
+
+  return (
+    <a href={article.href} target="_blank" rel="noreferrer" className={rowClass}>
+      {content}
+      <span className="sr-only"> ({newTab})</span>
+    </a>
+  );
+}

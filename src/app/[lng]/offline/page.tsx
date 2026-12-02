@@ -1,5 +1,6 @@
+import { WifiOffIcon } from 'lucide-react';
 import { useTranslation } from '@/app/i18n';
-import styles from '../error.module.scss';
+import StatusMessage from '@/components/layout/status-message';
 
 type OfflinePageProps = {
   params: Promise<{ lng: string }>;
@@ -11,9 +12,8 @@ export default async function OfflinePage({ params }: OfflinePageProps) {
   // eslint-disable-next-line react-hooks/rules-of-hooks
   const { t } = await useTranslation(lng, 'offline');
   return (
-    <div className={styles.section}>
-      <h1 className={styles.title}>{t('title')}</h1>
-      <p className={styles.sub}>{t('sub')}</p>
-    </div>
+    <StatusMessage title={t('title')} description={t('sub')}>
+      <WifiOffIcon aria-hidden className="size-10 text-muted-foreground/60" />
+    </StatusMessage>
   );
 }

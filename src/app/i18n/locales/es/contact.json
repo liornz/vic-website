@@ -1,10 +1,13 @@
 {
-  "title": "Contactame",
-  "email": "Tu Correo Electronico",
-  "name": "Tu Nombre",
-  "message": "Tu Commentario",
-  "button": "Enviar",
-  "invalid": "¡Ingrese entradas válidas!",
+  "title": "Contacto",
+  "intro": "Para consultas sobre obras, encargos o exposiciones, envíame un mensaje y te responderé pronto.",
+  "orEmail": "O escribe directamente a",
+  "email": "Tu correo electrónico",
+  "name": "Tu nombre",
+  "message": "Tu mensaje",
+  "button": "Enviar mensaje",
+  "submitting": "Enviando…",
+  "invalid": "Por favor, revisa los datos ingresados.",
   "success": "¡Tu mensaje ha sido enviado con éxito!",
   "failed": "Lo sentimos, tu mensaje no se pudo enviar. Inténtalo más tarde o escribe a vicalaluf@gmail.com."
 }
