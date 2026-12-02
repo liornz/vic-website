@@ -6,6 +6,7 @@ import { Metadata } from 'next';
 import Artwork from '@/components/works/single-artwork-page/artwork';
 import path from "node:path";
 import fs from "node:fs/promises";
+import { getEdgeColors } from '@/lib/edge-colors';
 
 interface Props {
   params: Promise<{ lng: string; category: string; artwork: [string, string] }>;
@@ -35,8 +36,9 @@ const SingleDestinationPage: React.FC<Props> = async (props) => {
     imagesArray.map(async (image) => {
       const imagePath = `/images/works/${category}/${artwork[0]}/${image}`;
       const file = await fs.readFile(path.join("./public", imagePath));
-      const { base64, metadata } = await getPlaiceholder(file);
+      const [{ base64, metadata }, edges] = await Promise.all([getPlaiceholder(file), getEdgeColors(file)]);
       return {
+        edges,
         width: metadata.width,
         height: metadata.height,
         src: imagePath,

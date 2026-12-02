@@ -24,14 +24,14 @@ export default function Brand({ lng, inverted, className, onClick }: Props) {
       <Image
         src={logo}
         alt=""
-        width={40}
-        height={40}
-        className={cn('size-10 transition-[filter] duration-300', !inverted && 'brightness-0')}
+        width={53}
+        height={53}
+        className={cn('size-13 transition-[filter] duration-300', !inverted && 'brightness-0')}
         priority
       />
       <span
         className={cn(
-          'font-serif text-xl font-medium tracking-wide transition-colors duration-300 sm:text-2xl',
+          'font-serif text-[1.625rem] font-medium tracking-wide transition-colors duration-300 sm:text-[2rem]',
           inverted ? 'text-white' : 'text-foreground'
         )}
       >

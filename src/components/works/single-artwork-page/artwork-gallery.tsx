@@ -7,6 +7,7 @@ import useEmblaCarousel from 'embla-carousel-react';
 import { ChevronLeftIcon, ChevronRightIcon, Maximize2Icon } from 'lucide-react';
 import { cn } from '@/lib/utils';
 import type { LightboxLabels } from './artwork-lightbox';
+import type { EdgeColors } from '@/lib/edge-colors';
 
 // Lightbox JS + CSS only load the first time someone opens it.
 const ArtworkLightbox = dynamic(() => import('./artwork-lightbox'), { ssr: false });
@@ -16,7 +17,22 @@ export type GalleryImage = {
   width: number;
   height: number;
   blurDataURL: string;
+  edges: EdgeColors;
 };
+
+// Paints only the empty bands beside the contained image in its edge colours. Band sizes use
+// container units, so whichever axis has bars gets them and the other collapses to 0.
+function barStyle({ width: w, height: h, edges }: GalleryImage): React.CSSProperties {
+  const tb = `max(0px, calc((100cqh - 100cqw * ${h} / ${w}) / 2 + 1px))`;
+  const lr = `max(0px, calc((100cqw - 100cqh * ${w} / ${h}) / 2 + 1px))`;
+  const solid = (c: string) => `linear-gradient(${c}, ${c})`;
+  return {
+    backgroundImage: [edges.top, edges.bottom, edges.left, edges.right].map(solid).join(','),
+    backgroundSize: `100% ${tb}, 100% ${tb}, ${lr} 100%, ${lr} 100%`,
+    backgroundPosition: 'top, bottom, left, right',
+    backgroundRepeat: 'no-repeat',
+  };
+}
 
 export type GalleryLabels = LightboxLabels & {
   enlarge: string;
@@ -114,8 +130,9 @@ export default function ArtworkGallery({ images, initialIndex, alt, labels, onSe
                 role="group"
                 aria-roledescription="slide"
                 aria-label={slideLabel(i)}
-                className="relative h-[58svh] min-h-72 min-w-0 shrink-0 grow-0 basis-full md:h-[calc(100svh-var(--header-height)-16rem)] md:min-h-96 md:max-h-[52rem]"
+                className="relative h-[58svh] min-h-72 min-w-0 shrink-0 grow-0 basis-full [container-type:size] md:h-[calc(100svh-var(--header-height)-16rem)] md:min-h-96 md:max-h-[52rem]"
               >
+                <div aria-hidden className="absolute inset-0" style={barStyle(img)} />
                 <button
                   type="button"
                   onClick={openLightbox}
