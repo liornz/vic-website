@@ -6,7 +6,6 @@ import { Metadata } from 'next';
 import Artwork from '@/components/works/single-artwork-page/artwork';
 import path from "node:path";
 import fs from "node:fs/promises";
-import ReviewText, { getReviewEntries } from '@/components/review/review-text';
 
 interface Props {
   params: Promise<{ lng: string; category: string; artwork: [string, string] }>;
@@ -57,8 +56,6 @@ const SingleDestinationPage: React.FC<Props> = async (props) => {
     categoryName = getCategoryFileData(category, lng).name;
   } catch {}
 
-  const reviewEntry = getReviewEntries()[`${lng}/${category}/${artworkIdentifier}`];
-
   return (
     <Artwork
       artwork={fileData}
@@ -66,7 +63,6 @@ const SingleDestinationPage: React.FC<Props> = async (props) => {
       initialIndex={imageIndex}
       categoryName={categoryName}
       lng={lng}
-      review={reviewEntry && <ReviewText entry={reviewEntry} content={fileData.content} />}
     />
   );
 };
