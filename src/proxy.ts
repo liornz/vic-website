@@ -6,7 +6,10 @@ acceptLanguage.languages(languages);
 
 export const config = {
   //   matcher: '/:lng*',
-  matcher: ['/((?!api|_next/static|_next/image|assets|images|articles|videos|favicon.ico|sw.js|sitemap|manifest).*)'],
+  // Exclude static files + metadata routes (icons, OG images, robots) so they aren't redirected to /{lng}/…
+  matcher: [
+    '/((?!api|_next/static|_next/image|_vercel|assets|images|articles|videos|favicon.ico|icon.png|apple-icon.png|opengraph-image|twitter-image|robots.txt|sw.js|sitemap|manifest).*)',
+  ],
 };
 
 export function proxy(req: NextRequest) {

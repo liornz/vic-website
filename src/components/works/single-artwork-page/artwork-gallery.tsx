@@ -37,7 +37,7 @@ const fill = (template: string, values: Record<string, number>) =>
   template.replace(/\{\{?(\w+)\}?\}/g, (_, k) => String(values[k] ?? ''));
 
 const overlayButton =
-  'inline-flex items-center justify-center rounded-full bg-background/85 text-foreground shadow-md ring-1 ring-black/5 backdrop-blur transition hover:bg-background focus-visible:ring-[3px] focus-visible:ring-ring/60 focus-visible:outline-none active:scale-95';
+  'inline-flex items-center justify-center rounded-full bg-background/85 text-foreground shadow-md ring-1 ring-black/5 backdrop-blur transition hover:bg-background focus-visible:ring-[3px] focus-visible:ring-ring focus-visible:outline-none active:scale-95';
 
 export default function ArtworkGallery({ images, initialIndex, alt, labels, onSelect }: Props) {
   const total = images.length;
@@ -105,7 +105,7 @@ export default function ArtworkGallery({ images, initialIndex, alt, labels, onSe
         <div
           ref={mainRef}
           tabIndex={multiple ? 0 : -1}
-          className="overflow-hidden rounded-xl bg-muted focus-visible:ring-[3px] focus-visible:ring-ring/50 focus-visible:outline-none"
+          className="overflow-hidden rounded-xl bg-muted focus-visible:ring-[3px] focus-visible:ring-ring focus-visible:outline-none"
         >
           <div className="flex touch-pan-y">
             {images.map((img, i) => (
@@ -120,7 +120,7 @@ export default function ArtworkGallery({ images, initialIndex, alt, labels, onSe
                   type="button"
                   onClick={openLightbox}
                   aria-label={labels.enlarge}
-                  tabIndex={i === selected ? 0 : -1}
+                  tabIndex={-1}
                   className="absolute inset-0 cursor-zoom-in focus-visible:outline-none"
                 >
                   <Image
@@ -193,7 +193,7 @@ export default function ArtworkGallery({ images, initialIndex, alt, labels, onSe
                     aria-current={active ? 'true' : undefined}
                     className={cn(
                       'relative block size-16 overflow-hidden rounded-md bg-muted ring-offset-2 ring-offset-background transition sm:size-20',
-                      'focus-visible:ring-[3px] focus-visible:ring-ring/60 focus-visible:outline-none',
+                      'focus-visible:opacity-100 focus-visible:ring-[3px] focus-visible:ring-foreground focus-visible:outline-none',
                       active ? 'opacity-100 ring-2 ring-brand' : 'opacity-55 hover:opacity-100'
                     )}
                   >
