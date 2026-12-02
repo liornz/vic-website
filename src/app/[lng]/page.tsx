@@ -6,7 +6,10 @@ export default async function Page({ params }: { params: Promise<{ lng: string }
 
   return (
     <>
-      <VideoOpening />
+      {/* Pull the video up under the transparent header. */}
+      <div className="-mt-(--header-height)">
+        <VideoOpening />
+      </div>
       <Hero lng={lng} />
     </>
   );

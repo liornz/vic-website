@@ -1,8 +1,17 @@
 {
-  "works": "OBRAS",
-  "exhibitions": "EXPOSICIONES",
-  "press": "PRENSA",
-  "shop": "TIENDA",
-  "contact": "CONTACTO",
-  "lang": "ENG"
+  "works": "Obras",
+  "exhibitions": "Exposiciones",
+  "press": "Prensa",
+  "shop": "Tienda",
+  "contact": "Contacto",
+  "lang": "ENG",
+  "home": "Inicio",
+  "allWorks": "Todas las obras",
+  "viewAll": "Ver todas las obras",
+  "menu": "Menú",
+  "openMenu": "Abrir menú",
+  "closeMenu": "Cerrar menú",
+  "language": "Idioma",
+  "followMe": "Seguir",
+  "mainNav": "Navegación principal"
 }

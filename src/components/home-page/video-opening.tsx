@@ -8,6 +8,7 @@ const VideoOpening: React.FC = () => {
         autoPlay
         loop
         muted
+        playsInline
         poster=""
         className={styles.video}
         width="100%"

@@ -2,8 +2,16 @@
   "works": "Works",
   "exhibitions": "Exhibitions",
   "press": "Press",
-  "shop": "SHOP",
+  "shop": "Shop",
   "home": "Home",
   "contact": "Contact",
-  "lang": "ESP"
+  "lang": "ESP",
+  "allWorks": "All works",
+  "viewAll": "View all works",
+  "menu": "Menu",
+  "openMenu": "Open menu",
+  "closeMenu": "Close menu",
+  "language": "Language",
+  "followMe": "Follow",
+  "mainNav": "Main navigation"
 }
