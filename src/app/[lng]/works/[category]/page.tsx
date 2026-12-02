@@ -27,9 +27,11 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { category, lng } = await params;
   if (!categoryExists(category, lng)) notFound();
   const { name } = getCategoryFileData(category, lng);
+  // eslint-disable-next-line react-hooks/rules-of-hooks
+  const { t } = await useTranslation(lng, 'works');
   return {
     title: `Victor Alaluf Art - ${capitalize(name)}`,
-    description: `Victor Alaluf Art - ${capitalize(name)}`,
+    description: `${capitalize(name)} - Victor Alaluf. ${t('intro')}`,
   };
 }
 

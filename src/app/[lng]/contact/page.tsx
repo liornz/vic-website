@@ -1,15 +1,18 @@
 import React from 'react';
 import Contact from '../../../components/contact-page/contact';
 import { Metadata } from 'next';
+import { useTranslation } from '@/app/i18n';
 
 interface Props {
   params: Promise<{ lng: string }>;
 }
 
-export const metadata: Metadata = {
-  title: 'Victor Alaluf Art - Contact Page',
-  description: 'Contact Page - Victor Alaluf Art - Contact me!',
-};
+export async function generateMetadata({ params }: Props): Promise<Metadata> {
+  const { lng } = await params;
+  // eslint-disable-next-line react-hooks/rules-of-hooks
+  const { t } = await useTranslation(lng, 'contact');
+  return { title: 'Victor Alaluf Art - Contact', description: t('intro') };
+}
 
 const ContactPage: React.FC<Props> = async (props) => {
   const { lng } = await props.params;

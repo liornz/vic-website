@@ -3,6 +3,7 @@ import { notFound } from 'next/navigation';
 import React from 'react';
 import { getPlaiceholder } from 'plaiceholder';
 import { Metadata } from 'next';
+import { excerpt } from '@/lib/excerpt';
 import Artwork from '@/components/works/single-artwork-page/artwork';
 import path from "node:path";
 import fs from "node:fs/promises";
@@ -16,10 +17,15 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { category, artwork, lng } = await params;
   if (!artworkExists(category, lng, artwork[0])) notFound();
   const fileData = getFileData(category, lng, artwork[0]);
+  const images = fileData.images.split('/');
+  const image = images.find((f) => f.replace(/\.(jpe?g|png|jfif)$/i, '') === artwork[1]) ?? images[0];
+  const title = `Victor Alaluf Art - ${fileData.title}`;
+  const description = excerpt(fileData.content) || `${fileData.title} - Victor Alaluf (${fileData.year})`;
 
   return {
-    title: `Victor Alaluf Art - ${fileData.title}`,
-    description: `Victor Alaluf Art - ${fileData.title}`,
+    title,
+    description,
+    openGraph: { title, description, images: [`/images/works/${category}/${artwork[0]}/${image}`] },
   };
 }
 

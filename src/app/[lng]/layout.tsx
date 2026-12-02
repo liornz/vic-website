@@ -27,8 +27,9 @@ const cormorant = Cormorant_Garamond({
 });
 
 export const metadata: Metadata = {
+    metadataBase: new URL('https://victoralaluf.com'),
     title: 'Victor Alaluf - Artist Portfolio',
-    description: 'Artwork Portfolio of Victor Alaluf - A Conceptual Artist in the flieds of Installation, Sculpture and Drawing',
+    description: 'Artwork Portfolio of Victor Alaluf - A Conceptual Artist in the fields of Installation, Sculpture and Drawing',
     verification: {
         google: 'g9rOuYhxp85PFoEn6Ib1IRk6ogMouW5ZlU5tk-djwhE',
     },

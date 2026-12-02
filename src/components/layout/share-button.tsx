@@ -11,7 +11,8 @@ export default function ShareButton({ label, copiedLabel, className }: Props) {
   const [copied, setCopied] = React.useState(false);
 
   const share = async () => {
-    const data = { title: document.title, url: window.location.href };
+    const text = document.querySelector<HTMLMetaElement>('meta[name="description"]')?.content;
+    const data = { title: document.title, text, url: window.location.href };
     if (navigator.share) {
       try {
         await navigator.share(data);
