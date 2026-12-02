@@ -1,7 +1,7 @@
 ---
-title: "Inner Reflection"
+title: "Reflejo interior"
 category: "Sculptures"
-materials: "Antique Mirror and Gold-covered Deer Horns"
+materials: "Espejo antiguo y cuernos de ciervo recubiertos de oro"
 measurements: "120cm x 180cm"
 year: "2014"
 mainImage: "inner-reflection-tn.jpg"

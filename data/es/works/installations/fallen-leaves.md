@@ -1,7 +1,7 @@
 ---
-title: "Fallen Leaves"
+title: "Hojas caídas"
 category: "Installations"
-materials: "Tree Leaves and Fabric"
+materials: "Hojas de árbol y tela"
 measurements: "20cm x 20cm"
 year: "2005"
 mainImage: "fallen-tn.jpg"

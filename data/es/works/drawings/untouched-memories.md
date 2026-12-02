@@ -1,7 +1,7 @@
 ---
-title: "Untouched Memories"
+title: "Recuerdos intactos"
 category: "drawings"
-materials: "Drawing on cardboard"
+materials: "Dibujo sobre cartón"
 measurements: "30cm x 240cm"
 year: "2008"
 mainImage: "untouched-memories-tn.jpg"
@@ -10,4 +10,4 @@ images: "untouched-memories-1.jpg/untouched-memories-2.jpg/untouched-memories-3.
 imageNames: ""
 ---
 
-This work has to do with a crisis of identity and a longing to be reunited with our memories of early childhood and home. It tried to salvage a layer of memories that we always carry with us even though they are sometime unrecognizable on the surface.
+Esta obra tiene que ver con una crisis de identidad y con el anhelo de reencontrarnos con nuestros recuerdos de la primera infancia y del hogar. Intenta rescatar una capa de recuerdos que siempre llevamos con nosotros, aunque a veces resulten irreconocibles en la superficie.

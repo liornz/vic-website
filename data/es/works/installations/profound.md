@@ -1,7 +1,7 @@
 ---
-title: "Profound"
+title: "Profundo"
 category: "Installations"
-materials: "Latex, Urine, Carved MDF"
+materials: "Látex, orina, MDF tallado"
 measurements: "400cm x 400cm"
 year: "2007"
 mainImage: "profound-tn.jpg"
@@ -10,4 +10,4 @@ images: "profound-1.jpg/profound-2.jpg/profound-3.jpg"
 imageNames: ""
 ---
 
-This work documents a personal process of confronting various aspects of life – or perhaps death, which we normally tend to avoid. This work invites us to embrace precisely those elements regarded as unpleasant. The work has an implicit reference to various contrasts all revolving around the notions of on the one hand pain, sickness, deterioration and even death and on the other hand peacefulness, gentleness and beauty.
+Esta obra documenta un proceso personal de confrontación con diversos aspectos de la vida —o quizás de la muerte— que normalmente tendemos a evitar. Esta obra nos invita a abrazar precisamente aquellos elementos considerados desagradables. La obra contiene una referencia implícita a diversos contrastes que giran en torno a las nociones de, por un lado, el dolor, la enfermedad, el deterioro e incluso la muerte y, por otro, la paz, la delicadeza y la belleza.

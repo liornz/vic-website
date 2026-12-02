@@ -1,7 +1,7 @@
 ---
-title: "Self Portrait"
+title: "Autorretrato"
 category: "Sculptures"
-materials: "Glass, Butterflies, Scissors"
+materials: "Vidrio, mariposas, tijeras"
 measurements: "30cm x 30cm x 80cm"
 year: "2015"
 mainImage: "self-portrait-tn.jpg"

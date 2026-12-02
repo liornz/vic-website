@@ -1,21 +1,6 @@
 @use "./variables";
 
-html,
-body {
-  padding: 0;
-  margin: 0;
-  width: 100%;
-  // background-color: variables.$color-sinfronteras1;
-}
-
-a {
-  color: inherit;
-  text-decoration: none;
-}
-
-* {
-  box-sizing: border-box;
-}
+// html/body/a/* resets now come from Tailwind preflight (layered, so utilities can override them).
 
 .header {
   margin: 0;

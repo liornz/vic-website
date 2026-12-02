@@ -1,7 +1,7 @@
 ---
-title: 'Ink Drawings (Small Format)'
+title: "Dibujos en tinta (pequeño formato)"
 category: 'drawings'
-materials: 'Ink drawings on paper'
+materials: "Dibujos en tinta sobre papel"
 measurements: '50cm x 50cm'
 year: '2014'
 mainImage: 'ink-small-tn.jpg'

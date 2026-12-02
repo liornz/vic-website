@@ -1,7 +1,7 @@
 ---
-title: "Red"
+title: "Rojo"
 category: "Installations"
-materials: "Ceramics and Paprika Powder"
+materials: "Cerámica y pimentón en polvo"
 measurements: "140cm x 140cm"
 year: "2007"
 mainImage: "red-tn.jpg"
@@ -10,4 +10,4 @@ images: "red-1.jpg/red-2.jpg/red-3.jpg"
 imageNames: ""
 ---
 
-This installation makes reference to moment when a blood vessel is cut and to the blood flowing from the veins. The ceramic tubes are hand-made and refer to the fragility of our body. They are each unique and their inner part resembles the shape of arteries. The red paprika powder, which in some societies is used as a natural remedy, refers to the flowing of the blood but also to the attempt to heal the wounded body.
+Esta instalación alude al momento en que se corta un vaso sanguíneo y a la sangre que fluye de las venas. Los tubos de cerámica están hechos a mano y remiten a la fragilidad de nuestro cuerpo. Cada uno es único, y su parte interior se asemeja a la forma de las arterias. El pimentón rojo en polvo, que en algunas sociedades se utiliza como remedio natural, alude al fluir de la sangre, pero también al intento de sanar el cuerpo herido.

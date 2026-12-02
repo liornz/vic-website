@@ -1,7 +1,7 @@
 ---
-title: "Fun in Hell"
+title: "Diversión en el infierno"
 category: "Paper Works"
-materials: "Stencil paper cut on canvas"
+materials: "Esténcil de papel recortado sobre lienzo"
 measurements: "200cm x 120cm"
 year: "2014"
 mainImage: "skeleton2-tn.jpg"
@@ -10,4 +10,4 @@ images: "skeleton-2.jpg"
 imageNames: ""
 ---
 
-Although in modern western cultures death is considered to be final and therefore it is perceived as a tragic event, this is not the case in indigenous societies and in mythical thinking. Life and death are not taken as mutually exclusive and as total opposites but as two forms of being. The continuity of life and death – expressed by the paradoxical notion of ‘life after death’ – allows these cultural forms to consider death in a much less tragic way. In some Latin-American cultures the Day of the Dead is celebrated as a sort of festival. The skeleton art pieces engage in a dialogue with both the modern western and the indigenous mythical forms of dealing with death. The skeletons are made of paper cuts and inject a humorous element into the morbid situation. However, the paper is held to the background with needles. The needles make reference to pain and injury, a recurrent theme in other works as well. The sensation of the needle as they penetrate the skin acts as a sort of awakening which brings back reality with all its force.
+Aunque en las culturas occidentales modernas la muerte se considera definitiva y, por lo tanto, se la percibe como un hecho trágico, no ocurre lo mismo en las sociedades indígenas ni en el pensamiento mítico. La vida y la muerte no se entienden como mutuamente excluyentes ni como opuestos absolutos, sino como dos formas del ser. La continuidad entre la vida y la muerte —expresada en la noción paradójica de “vida después de la muerte”— permite a estas formas culturales considerar la muerte de un modo mucho menos trágico. En algunas culturas latinoamericanas, el Día de Muertos se celebra como una especie de fiesta. Las obras de esqueletos entablan un diálogo tanto con la forma occidental moderna como con las formas míticas indígenas de afrontar la muerte. Los esqueletos están hechos de papel recortado e introducen un elemento humorístico en una situación mórbida. Sin embargo, el papel está sujeto al fondo con agujas. Las agujas hacen referencia al dolor y a la herida, un tema recurrente también en otras obras. La sensación de las agujas al penetrar la piel actúa como una especie de despertar que trae de vuelta la realidad con toda su fuerza.

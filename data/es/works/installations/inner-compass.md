@@ -1,7 +1,7 @@
 ---
-title: "Inner Compass"
+title: "Brújula interior"
 category: "Installations"
-materials: "Chandelier with Heartbeat Sensor"
+materials: "Araña de luz con sensor de latidos"
 measurements: "70cm x 180cm"
 year: "2014"
 mainImage: "inner-tn.jpg"

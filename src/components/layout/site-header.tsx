@@ -146,7 +146,7 @@ export default function SiteHeader({ lng, categories }: Props) {
                     <NavigationMenuLink asChild>
                       <Link
                         href={localeHref(lng, '/works')}
-                        className="mt-2 flex items-center justify-between rounded-lg border-t px-3 pt-3 pb-1 text-sm text-muted-foreground transition-colors outline-none hover:text-foreground focus-visible:text-foreground"
+                        className="mt-2 flex items-center justify-between border-t px-3 pt-3 pb-1 text-sm text-muted-foreground transition-colors outline-none hover:text-foreground focus-visible:text-foreground"
                       >
                         {t('viewAll')}
                         <ArrowRightIcon className="size-4" />

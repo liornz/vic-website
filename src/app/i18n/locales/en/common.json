@@ -9,5 +9,6 @@
   "metext6": "Other works refer to the notion of “home”. Especially in recent years, huge masses of people are required to leave their home countries and look for a new beginning in a totally new environment. Questions such as “what makes a home?”, as well as the relation between the experiences we carry with us and those we encounter in our new environment, are recurrent themes in Victor’s works.",
   "metext7": "Other projects express an attempt to bring to awareness and call for reflection on our current social structure and moral values, which constitute the connecting threads of humanity.",
   "swipe_image": "Swipe right or left to see more images",
-  "click_image": "Click on the image to enlarge"
+  "click_image": "Click on the image to enlarge",
+  "image_count": "Image {{current}} of {{total}}"
 }

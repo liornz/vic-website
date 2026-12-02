@@ -121,7 +121,7 @@ const Artwork: React.FC<Props> = (props) => {
         className={styles.image_count}
         style={imagesArray.length < 2 ? { display: "none" } : {}}
       >
-        {`Image ${imageIndex + 1} out of ${imagesArray.length}`}
+        {t('image_count', { current: imageIndex + 1, total: imagesArray.length })}
       </p>
       <p className={styles.mobile}>{t('swipe_image')}</p>
       {/* <p className={styles.mobile}>{t('click_image')}</p> */}

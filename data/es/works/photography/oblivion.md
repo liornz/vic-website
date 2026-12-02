@@ -1,8 +1,8 @@
 ---
-title: "Oblivion"
+title: "Olvido"
 category: "Photography"
-materials: "Photograph"
-measurements: "Various Sizes"
+materials: "Fotografía"
+measurements: "Medidas variables"
 year: "2017"
 mainImage: "oblivion-tn.jpg"
 blurDataURL: ""

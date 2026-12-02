@@ -1,7 +1,7 @@
 ---
-title: 'Falling Angle'
+title: "Ángel caído"
 category: 'Sculptures'
-materials: 'Glass Object with Feathers'
+materials: "Objeto de vidrio con plumas"
 measurements: '25cm x 18cm x 80cm'
 year: '2015'
 mainImage: 'falling-angle-tn.jpg'

@@ -1,7 +1,7 @@
 ---
-title: "Golden Flavor"
+title: "Sabor dorado"
 category: "Sculptures"
-materials: "Skulls and Gumball Machine"
+materials: "Calaveras y máquina de chicles"
 measurements: "20cm x 20cm x 45cm"
 year: "2015"
 mainImage: "golden-flavor-tn.jpg"
