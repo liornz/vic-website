@@ -26,10 +26,14 @@ const cormorant = Cormorant_Garamond({
     display: 'swap',
 });
 
-export const metadata: Metadata = {
-    metadataBase: new URL('https://victoralaluf.com'),
-    title: 'Victor Alaluf - Artist Portfolio',
-    description: 'Artwork Portfolio of Victor Alaluf - A Conceptual Artist in the fields of Installation, Sculpture and Drawing',
+export async function generateMetadata({ params }: { params: Promise<{ lng: string }> }): Promise<Metadata> {
+  const { lng } = await params;
+  // eslint-disable-next-line react-hooks/rules-of-hooks
+  const { t } = await useTranslation(lng, 'common');
+  return {
+    metadataBase: new URL('https://www.victoralaluf.com'),
+    title: t('siteTitle'),
+    description: t('siteDescription'),
     verification: {
         google: 'g9rOuYhxp85PFoEn6Ib1IRk6ogMouW5ZlU5tk-djwhE',
     },
@@ -37,7 +41,8 @@ export const metadata: Metadata = {
         telephone: false,
     },
     manifest: '/manifest.json',
-};
+  };
+}
 
 export const viewport: Viewport = {
     themeColor: '#faf9f7',

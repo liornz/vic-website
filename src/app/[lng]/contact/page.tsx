@@ -12,7 +12,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { lng } = await params;
   // eslint-disable-next-line react-hooks/rules-of-hooks
   const { t } = await useTranslation(lng, 'contact');
-  return { title: 'Victor Alaluf Art - Contact', description: t('intro') };
+  return { title: `Victor Alaluf Art - ${t('title')}`, description: t('intro') };
 }
 
 const ContactPage: React.FC<Props> = async (props) => {
