@@ -58,7 +58,8 @@ export default function ArtworkLightbox({ images, alt, open, index, onClose, onV
       plugins={single ? [Zoom] : [Zoom, Counter]}
       on={{ view: ({ index: i }) => onView(i) }}
       carousel={{ finite: single, padding: 0 }}
-      zoom={{ maxZoomPixelRatio: 3, scrollToZoom: true }}
+      // Max zoom = source px × ratio ÷ on-screen px, so ratio 4 guarantees ≥4× (more on phones).
+      zoom={{ maxZoomPixelRatio: 4, scrollToZoom: true }}
       controller={{ closeOnBackdropClick: true, closeOnPullDown: true }}
       render={single ? { buttonPrev: () => null, buttonNext: () => null } : undefined}
       counter={{ separator: ' / ' }}
