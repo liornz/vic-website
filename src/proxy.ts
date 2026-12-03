@@ -8,7 +8,7 @@ export const config = {
   //   matcher: '/:lng*',
   // Exclude static files + metadata routes (icons, OG images, robots) so they aren't redirected to /{lng}/…
   matcher: [
-    '/((?!api|_next/static|_next/image|_vercel|assets|images|articles|videos|favicon.ico|icon.png|apple-icon.png|opengraph-image|twitter-image|robots.txt|sw.js|sitemap|manifest).*)',
+    '/((?!api|_next/static|_next/image|_img|_vercel|assets|images|articles|videos|favicon.ico|icon.png|apple-icon.png|opengraph-image|twitter-image|robots.txt|sw.js|sitemap|manifest).*)',
   ],
 };
 

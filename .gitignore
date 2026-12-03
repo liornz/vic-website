@@ -40,3 +40,6 @@ public/sw.js
 public/sw.js.map
 public/swe-worker-*.js
 public/workbox-*.js
+
+# pre-resized images (scripts/build-images.mjs)
+public/_img/

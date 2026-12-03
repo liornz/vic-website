@@ -5,11 +5,12 @@ import Zoom from 'yet-another-react-lightbox/plugins/zoom';
 import Counter from 'yet-another-react-lightbox/plugins/counter';
 import 'yet-another-react-lightbox/styles.css';
 import 'yet-another-react-lightbox/plugins/counter.css';
+import { resizedSrc } from '@/lib/image-loader';
+import imageSizes from '../../../../image-sizes.json';
 import type { GalleryImage } from './artwork-gallery';
 
-// Must match next.config images.deviceSizes (Next defaults) or /_next/image rejects the width.
-const DEVICE_SIZES = [640, 750, 828, 1080, 1200, 1920, 2048, 3840];
-const optimized = (src: string, w: number) => `/_next/image?url=${encodeURIComponent(src)}&w=${w}&q=75`;
+// Only widths that scripts/build-images.mjs pre-renders exist.
+const DEVICE_SIZES = imageSizes.deviceSizes;
 
 export type LightboxLabels = {
   previous: string;
@@ -41,7 +42,7 @@ export default function ArtworkLightbox({ images, alt, open, index, onClose, onV
     alt,
     srcSet: [
       ...DEVICE_SIZES.filter((w) => w < img.width).map((w) => ({
-        src: optimized(img.src, w),
+        src: resizedSrc(img.src, w),
         width: w,
         height: Math.round((img.height * w) / img.width),
       })),
