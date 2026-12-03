@@ -1,18 +1,16 @@
 import type { MetadataRoute } from 'next';
 import { languages } from '@/app/i18n/settings';
+import { SITE_URL as BASE_URL, stripExt } from '@/lib/utils';
 import { getCategoryFileNames, getFileData, getFileNamesPerCategory } from '@/utils/data-utils';
 
-const BASE_URL = 'https://www.victoralaluf.com';
 
 const stripMd = (f: string) => f.replace(/\.md$/, '');
-const stripExt = (f: string) => f.replace(/\.(jpe?g|png|jfif)$/i, '');
 
 /** One entry per page, with its EN/ES alternates. Paths are without the language prefix. */
 function entry(path: string, priority: number): MetadataRoute.Sitemap[number] {
   const url = (lng: string) => `${BASE_URL}/${lng}${path}`;
   return {
     url: url('en'),
-    lastModified: new Date(),
     changeFrequency: 'monthly',
     priority,
     alternates: { languages: Object.fromEntries(languages.map((l) => [l, url(l)])) },

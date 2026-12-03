@@ -16,3 +16,16 @@ export function switchLocalePath(pathname: string, from: string, to: string) {
   if (pathname.startsWith(`/${from}/`)) return `/${to}${pathname.slice(from.length + 1)}`;
   return `/${to}${pathname}`;
 }
+
+export const SITE_URL = 'https://www.victoralaluf.com';
+
+/** Image file name → URL segment: 'foo-1.jpg' → 'foo-1'. */
+export const stripExt = (file: string) => file.replace(/\.(jpe?g|png|jfif)$/i, '');
+
+/** Metadata `alternates` for a page: canonical in its own language + EN/ES pair. Relative to metadataBase. */
+export function pageAlternates(lng: string, path: string) {
+  return {
+    canonical: localeHref(lng, path),
+    languages: { en: localeHref('en', path), es: localeHref('es', path) },
+  };
+}

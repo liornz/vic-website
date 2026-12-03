@@ -37,9 +37,3 @@ export type category = {
   image: string;
   blurDataURL: string;
 };
-
-export type enteredMessageData = {
-  email: string;
-  name: string;
-  message: string;
-};

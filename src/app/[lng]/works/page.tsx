@@ -5,7 +5,7 @@ import { getPlaiceholder } from 'plaiceholder';
 import { useTranslation } from '@/app/i18n';
 import ArtCard, { ArtGrid } from '@/components/works/art-card';
 import { getAllCategoriesData, getArtworksPerCategory } from '@/utils/data-utils';
-import { localeHref } from '@/lib/utils';
+import { localeHref, pageAlternates } from '@/lib/utils';
 
 interface Props {
   params: Promise<{ lng: string }>;
@@ -18,6 +18,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   return {
     title: `Victor Alaluf Art - ${t('title')}`,
     description: t('intro'),
+    alternates: pageAlternates(lng, '/works'),
   };
 }
 

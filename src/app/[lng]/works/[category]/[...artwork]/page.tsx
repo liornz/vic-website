@@ -1,5 +1,5 @@
 import { artworkExists, getCategoryFileData, getCategoryFileNames, getFileData, getFileNamesPerCategory } from '../../../../../utils/data-utils';
-import { notFound } from 'next/navigation';
+import { notFound, redirect } from 'next/navigation';
 import React from 'react';
 import { getPlaiceholder } from 'plaiceholder';
 import { Metadata } from 'next';
@@ -10,17 +10,18 @@ import Artwork from '@/components/works/single-artwork-page/artwork';
 import path from "node:path";
 import fs from "node:fs/promises";
 import { getEdgeColors } from '@/lib/edge-colors';
+import { localeHref, pageAlternates, stripExt } from '@/lib/utils';
 
 interface Props {
-  params: Promise<{ lng: string; category: string; artwork: [string, string] }>;
+  params: Promise<{ lng: string; category: string; artwork: string[] }>;
 }
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { category, artwork, lng } = await params;
-  if (!artworkExists(category, lng, artwork[0])) notFound();
+  if (artwork.length > 2 || !artworkExists(category, lng, artwork[0])) notFound();
   const fileData = getFileData(category, lng, artwork[0]);
   const images = fileData.images.split('/');
-  const image = images.find((f) => f.replace(/\.(jpe?g|png|jfif)$/i, '') === artwork[1]) ?? images[0];
+  const image = images.find((f) => stripExt(f) === artwork[1]) ?? images[0];
   const title = `Victor Alaluf Art - ${fileData.title}`;
   const description = excerpt(fileData.content) || `${fileData.title} - Victor Alaluf (${fileData.year})`;
 
@@ -28,6 +29,8 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     title,
     description,
     openGraph: { title, description, images: [`/images/works/${category}/${artwork[0]}/${image}`] },
+    // One page per image: point them all at the first image's URL (the one in the sitemap).
+    alternates: pageAlternates(lng, `/works/${category}/${artwork[0]}/${stripExt(images[0])}`),
   };
 }
 
@@ -35,10 +38,12 @@ const SingleDestinationPage: React.FC<Props> = async (props) => {
   const { lng, category, artwork } = await props.params;
 
   const [artworkIdentifier, imageName] = artwork;
-  if (!artworkExists(category, lng, artworkIdentifier)) notFound();
+  if (artwork.length > 2 || !artworkExists(category, lng, artworkIdentifier)) notFound();
 
   const fileData = getFileData(category, lng, artworkIdentifier);
   const imagesArray = fileData.images.split('/');
+  // /works/x/slug (no image) → first image.
+  if (artwork.length === 1) redirect(localeHref(lng, `/works/${category}/${artworkIdentifier}/${stripExt(imagesArray[0])}`));
 
   const imagePropsArray = await Promise.all(
     imagesArray.map(async (image) => {
@@ -56,7 +61,7 @@ const SingleDestinationPage: React.FC<Props> = async (props) => {
   ).then((values) => values);
 
   const imageIndex = imagesArray.findIndex(
-    (image) => image.replace(/\.jpg$|\.png$|\.jfif$/, '') === imageName
+    (image) => stripExt(image) === imageName
   );
   if (imageIndex === -1) notFound();
 
@@ -108,7 +113,7 @@ export async function generateStaticParams() {
             const imageNamesArray = fileData.images
               .split('/')
               .filter(img => img.trim()) // Filter out empty strings
-              .map((imageName) => imageName.replace(/\.jpg$|\.png$|\.jfif$/, ''));
+              .map(stripExt);
 
             // Create paths for both languages
             const pathsEn = imageNamesArray.map((imageName) => ({ 

@@ -19,6 +19,14 @@ const escapeHtml = (s: string) =>
 
 export type ContactResult = { error?: 'invalid' | 'failed' };
 
+// Bot traps: humans never fill the hidden `website` field and take more than a few seconds.
+const MIN_FILL_MS = 3000;
+const looksLikeBot = (formData: FormData) => {
+  if (formData.get('website')) return true;
+  const startedAt = Number(formData.get('startedAt'));
+  return !startedAt || Date.now() - startedAt < MIN_FILL_MS;
+};
+
 export const contact = async (formData: FormData): Promise<ContactResult> => {
   const parsed = schema.safeParse({
     email: formData.get('email'),
@@ -26,6 +34,8 @@ export const contact = async (formData: FormData): Promise<ContactResult> => {
     message: formData.get('message'),
   });
   if (!parsed.success) return { error: 'invalid' };
+  // Pretend success so bots don't learn to adapt.
+  if (looksLikeBot(formData)) return {};
   const { email, name, message } = parsed.data;
 
   try {

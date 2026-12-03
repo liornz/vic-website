@@ -4,8 +4,8 @@ import * as React from 'react';
 import Link from 'next/link';
 import { ChevronRightIcon } from 'lucide-react';
 import { createT, type Messages } from '@/app/i18n/t';
-import { localeHref } from '@/lib/utils';
-import type { artwork } from '@/types/types';
+import { localeHref, stripExt } from '@/lib/utils';
+import type { artwork } from '@/utils/types';
 import ArtworkGallery, { type GalleryImage } from './artwork-gallery';
 
 interface Props {
@@ -22,7 +22,7 @@ interface Props {
   body?: React.ReactNode;
 }
 
-const stripExt = (file: string) => file.replace(/\.(jpe?g|png|jfif)$/i, '');
+
 const capitalize = (s: string) => s.charAt(0).toUpperCase() + s.slice(1);
 
 export default function Artwork({ artwork, images, initialIndex, categoryName, lng, messages, worksLabel, body }: Props) {

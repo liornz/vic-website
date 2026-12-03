@@ -14,14 +14,13 @@ import {
   getCategoryFileData,
   getCategoryFileNames,
 } from '@/utils/data-utils';
-import { localeHref } from '@/lib/utils';
+import { localeHref, pageAlternates, stripExt } from '@/lib/utils';
 
 interface Props {
   params: Promise<{ lng: string; category: string }>;
 }
 
 const capitalize = (s: string) => s.charAt(0).toUpperCase() + s.slice(1);
-const stripExt = (file: string) => file.replace(/\.(jpe?g|png|jfif)$/i, '');
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { category, lng } = await params;
@@ -32,6 +31,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   return {
     title: `Victor Alaluf Art - ${capitalize(name)}`,
     description: `${capitalize(name)} - Victor Alaluf. ${t('intro')}`,
+    alternates: pageAlternates(lng, `/works/${category}`),
   };
 }
 

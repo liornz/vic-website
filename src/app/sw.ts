@@ -111,7 +111,7 @@ const serwist = new Serwist({
     entries: [
       {
         url: '/es/offline',
-        matcher: ({ request }) => request.destination === 'document' && new URL(request.url).pathname.startsWith('/es'),
+        matcher: ({ request }) => request.destination === 'document' && /^\/es(\/|$)/.test(new URL(request.url).pathname),
       },
       {
         url: '/en/offline',

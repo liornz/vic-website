@@ -1,5 +1,5 @@
 'use client';
-import { useTransition, type FormEvent } from 'react';
+import { useEffect, useRef, useTransition, type FormEvent } from 'react';
 import { Loader2, Mail } from 'lucide-react';
 import { toast } from 'sonner';
 import { createT, type Messages } from '@/app/i18n/t';
@@ -20,12 +20,18 @@ type Props = {
 export default function Contact({ messages }: Props) {
   const t = createT(messages);
   const [pending, startTransition] = useTransition();
+  // When the form appeared, for the server's too-fast-to-be-human check.
+  const startedAt = useRef(0);
+  useEffect(() => {
+    startedAt.current = Date.now();
+  }, []);
 
   // onSubmit (not <form action>) so fields aren't auto-reset when the server returns an error.
   const handleSubmit = (e: FormEvent<HTMLFormElement>) => {
     e.preventDefault();
     const form = e.currentTarget;
     const formData = new FormData(form);
+    formData.set('startedAt', String(startedAt.current));
     startTransition(async () => {
       const result = await contact(formData);
       if (result.error) {
@@ -73,6 +79,10 @@ export default function Contact({ messages }: Props) {
           <div className="flex flex-col gap-2">
             <Label htmlFor="message">{t('message')}</Label>
             <Textarea id="message" name="message" required minLength={5} maxLength={5000} rows={6} className="min-h-36" />
+          </div>
+          {/* Honeypot: hidden from people and screen readers; bots fill it. */}
+          <div aria-hidden className="absolute -left-[9999px] h-px w-px overflow-hidden opacity-0">
+            <input type="text" name="website" tabIndex={-1} autoComplete="off" />
           </div>
           <div className="flex justify-end">
             <Button type="submit" size="lg" disabled={pending} aria-busy={pending} className="w-full sm:w-auto sm:min-w-36">

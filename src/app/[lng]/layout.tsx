@@ -31,7 +31,6 @@ export async function generateMetadata({ params }: { params: Promise<{ lng: stri
   // eslint-disable-next-line react-hooks/rules-of-hooks
   const { t } = await useTranslation(lng, 'common');
   return {
-    metadataBase: new URL('https://www.victoralaluf.com'),
     title: t('siteTitle'),
     description: t('siteDescription'),
     verification: {
