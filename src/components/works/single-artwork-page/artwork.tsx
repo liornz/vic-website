@@ -103,7 +103,7 @@ export default function Artwork({ artwork, images, initialIndex, categoryName, l
           <aside className="lg:pt-1">
             <dl className="m-0 divide-y border-y">
               {details.map(({ label, value }) => (
-                <div key={label} className="grid grid-cols-[7rem_1fr] gap-4 py-3.5 lg:grid-cols-1 lg:gap-1">
+                <div key={label} className="grid grid-cols-[7rem_1fr] items-baseline gap-4 py-3.5 lg:grid-cols-1 lg:gap-1">
                   <dt className="text-xs font-medium tracking-[0.16em] text-muted-foreground uppercase">{label}</dt>
                   <dd className="m-0 text-[0.95rem]">{value}</dd>
                 </div>
