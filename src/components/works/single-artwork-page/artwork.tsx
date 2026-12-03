@@ -37,7 +37,9 @@ export default function Artwork({ artwork, images, initialIndex, categoryName, l
     setSelected(i);
     // Keep the URL shareable without a server round trip per image.
     const path = localeHref(lng, `/works/${artwork.categorySlug}/${artwork.slug}/${stripExt(imageFiles[i])}`);
-    if (window.location.pathname !== path) window.history.replaceState(window.history.state, '', path);
+    // null, not history.state: Next's own state carries __NA, which makes its patched
+    // replaceState skip the router sync, leaving usePathname (language switcher) stale.
+    if (window.location.pathname !== path) window.history.replaceState(null, '', path);
   };
 
   const details = [
