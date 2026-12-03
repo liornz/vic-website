@@ -17,8 +17,10 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   // eslint-disable-next-line react-hooks/rules-of-hooks
   const { t } = await useTranslation(lng, 'press');
   return {
-    title: `Victor Alaluf Art - ${t('article')} - ${pic}`,
-    description: `Victor Alaluf Art - ${t('article')} - ${pic}`,
+    title: `${t('article')} - ${pic}`,
+    description: t('meta-description'),
+    // Scanned clipping viewer: thin page, keep it out of the index (the press list page is indexed).
+    robots: { index: false, follow: true },
   };
 }
 

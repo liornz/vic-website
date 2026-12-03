@@ -16,7 +16,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   // eslint-disable-next-line react-hooks/rules-of-hooks
   const { t } = await useTranslation(lng, 'works');
   return {
-    title: `Victor Alaluf Art - ${t('title')}`,
+    title: t('title'),
     description: t('intro'),
     alternates: pageAlternates(lng, '/works'),
   };

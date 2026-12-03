@@ -16,6 +16,9 @@ import SiteHeader from '@/components/layout/site-header';
 import { SerwistProvider } from '@/components/providers/serwist-provider';
 import { getAllCategoriesData } from '@/utils/data-utils';
 import { Toaster } from '@/components/ui/sonner';
+import { JsonLd, PERSON_ID, WEBSITE_ID, abs } from '@/lib/json-ld';
+import { SITE_URL } from '@/lib/utils';
+import { socialLinks } from '@/components/layout/social-links';
 
 const inter = Inter({ subsets: ['latin'], variable: '--font-inter', display: 'swap' });
 const cormorant = Cormorant_Garamond({
@@ -31,8 +34,15 @@ export async function generateMetadata({ params }: { params: Promise<{ lng: stri
   // eslint-disable-next-line react-hooks/rules-of-hooks
   const { t } = await useTranslation(lng, 'common');
   return {
-    title: t('siteTitle'),
+    title: { default: t('siteTitle'), template: '%s | Victor Alaluf' },
     description: t('siteDescription'),
+    openGraph: {
+        siteName: 'Victor Alaluf',
+        type: 'website',
+        locale: lng === 'es' ? 'es_ES' : 'en_US',
+        alternateLocale: lng === 'es' ? 'en_US' : 'es_ES',
+    },
+    twitter: { card: 'summary_large_image' },
     verification: {
         google: 'g9rOuYhxp85PFoEn6Ib1IRk6ogMouW5ZlU5tk-djwhE',
     },
@@ -62,6 +72,35 @@ export default async function RootLayout({ children, params }: RootLayoutProps) 
     // Server-side i18n helper (async function), not a React hook despite its name.
     // eslint-disable-next-line react-hooks/rules-of-hooks
     const { t } = await useTranslation(lng, 'nav');
+    const common = await getMessages(lng, 'common');
+    const siteLd = {
+        '@context': 'https://schema.org',
+        '@graph': [
+            {
+                '@type': 'WebSite',
+                '@id': WEBSITE_ID,
+                url: SITE_URL,
+                name: 'Victor Alaluf',
+                inLanguage: ['en', 'es'],
+                publisher: { '@id': PERSON_ID },
+            },
+            {
+                '@type': 'Person',
+                '@id': PERSON_ID,
+                name: 'Victor Alaluf',
+                url: SITE_URL,
+                image: abs('/opengraph-image.png'),
+                jobTitle: common.jobTitle,
+                description: common.siteDescription,
+                alumniOf: { '@type': 'CollegeOrUniversity', name: 'University of Haifa' },
+                award: [
+                    'International Confederation of Art Critics – 6th Prize (2016)',
+                    'Vidra Foundation Award in contemporary art (2007)',
+                ],
+                sameAs: socialLinks.map((l) => l.href),
+            },
+        ],
+    };
     return (
         <html lang={lng} dir={dir(lng)} className={`${inter.variable} ${cormorant.variable}`}>
             <body className="flex min-h-dvh flex-col">
@@ -77,6 +116,7 @@ export default async function RootLayout({ children, params }: RootLayoutProps) 
                     <Footer lng={lng} />
                     <Toaster />
                 </SerwistProvider>
+                <JsonLd data={siteLd} />
                 <SpeedInsights />
             </body>
         </html>

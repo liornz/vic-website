@@ -73,7 +73,7 @@ export default function ArtCard({ href, image, title, meta = [], variant = 'artw
         <span className="relative block aspect-4/3 overflow-hidden rounded-xl bg-muted">
           <Image
             src={image.src}
-            alt={title}
+            alt={`${title} – Victor Alaluf`}
             fill
             sizes="(min-width: 1024px) 33vw, (min-width: 640px) 50vw, 100vw"
             placeholder="blur"

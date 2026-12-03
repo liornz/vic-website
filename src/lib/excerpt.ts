@@ -12,7 +12,8 @@ export function excerpt(markdown: string, max = 160): string {
     if ((out + s).trim().length > max) break;
     out += s;
   }
-  if (out.trim()) return out.trim();
+  // Too short to describe the page (e.g. a greeting): cut the running text instead.
+  if (out.trim().length >= max / 2) return out.trim();
   const cut = text.slice(0, max - 1);
   return cut.slice(0, cut.lastIndexOf(' ')) + '…';
 }

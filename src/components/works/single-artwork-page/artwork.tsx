@@ -83,7 +83,7 @@ export default function Artwork({ artwork, images, initialIndex, categoryName, l
         <ArtworkGallery
           images={images}
           initialIndex={initialIndex}
-          alt={artwork.title}
+          alt={`${artwork.title}${artwork.materials ? `, ${artwork.materials}` : ''}${artwork.year ? ` (${artwork.year})` : ''} – Victor Alaluf`}
           onSelect={handleSelect}
           labels={{
             previous: t('previous_image'),

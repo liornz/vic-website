@@ -11,6 +11,13 @@ import path from "node:path";
 import fs from "node:fs/promises";
 import { getEdgeColors } from '@/lib/edge-colors';
 import { localeHref, pageAlternates, stripExt } from '@/lib/utils';
+import { JsonLd, PERSON_ID, abs, breadcrumbs } from '@/lib/json-ld';
+
+const capitalize = (s: string) => s.charAt(0).toUpperCase() + s.slice(1);
+
+/** e.g. "Tied Hands – Plaster Vertebras and Cotton Threads, 2014" */
+const describe = ({ title, materials, year }: { title: string; materials?: string; year?: string }) =>
+  [title, [materials, year].filter(Boolean).join(', ')].filter(Boolean).join(' – ');
 
 interface Props {
   params: Promise<{ lng: string; category: string; artwork: string[] }>;
@@ -22,13 +29,18 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const fileData = getFileData(category, lng, artwork[0]);
   const images = fileData.images.split('/');
   const image = images.find((f) => stripExt(f) === artwork[1]) ?? images[0];
-  const title = `Victor Alaluf Art - ${fileData.title}`;
-  const description = excerpt(fileData.content) || `${fileData.title} - Victor Alaluf (${fileData.year})`;
+  const title = fileData.year ? `${fileData.title} (${fileData.year})` : fileData.title;
+  const description = excerpt(fileData.content) || `${describe(fileData)}. Victor Alaluf.`;
 
   return {
     title,
     description,
-    openGraph: { title, description, images: [`/images/works/${category}/${artwork[0]}/${image}`] },
+    openGraph: {
+      title: `${title} – Victor Alaluf`,
+      description,
+      type: 'article',
+      images: [{ url: `/images/works/${category}/${artwork[0]}/${image}`, alt: describe(fileData) }],
+    },
     // One page per image: point them all at the first image's URL (the one in the sitemap).
     alternates: pageAlternates(lng, `/works/${category}/${artwork[0]}/${stripExt(images[0])}`),
   };
@@ -72,7 +84,36 @@ const SingleDestinationPage: React.FC<Props> = async (props) => {
     categoryName = getCategoryFileData(category, lng).name;
   } catch {}
 
+  const pageUrl = abs(localeHref(lng, `/works/${category}/${artworkIdentifier}/${stripExt(imagesArray[0])}`));
+  const worksLabel = (await getMessages(lng, 'nav')).works;
+  const ld = {
+    '@context': 'https://schema.org',
+    '@graph': [
+      {
+        '@type': 'VisualArtwork',
+        '@id': `${pageUrl}#artwork`,
+        url: pageUrl,
+        name: fileData.title,
+        creator: { '@id': PERSON_ID },
+        inLanguage: lng,
+        ...(fileData.year && { dateCreated: fileData.year }),
+        ...(fileData.materials && { artMedium: fileData.materials }),
+        ...(fileData.measurements && { size: fileData.measurements }),
+        artform: capitalize(categoryName),
+        description: excerpt(fileData.content, 300) || describe(fileData),
+        image: imagePropsArray.map((img) => abs(img.src)),
+      },
+      breadcrumbs(lng, [
+        [worksLabel, '/works'],
+        [capitalize(categoryName), `/works/${category}`],
+        [fileData.title, `/works/${category}/${artworkIdentifier}/${stripExt(imagesArray[0])}`],
+      ]),
+    ],
+  };
+
   return (
+    <>
+    <JsonLd data={ld} />
     <Artwork
       artwork={fileData}
       images={imagePropsArray}
@@ -80,9 +121,10 @@ const SingleDestinationPage: React.FC<Props> = async (props) => {
       categoryName={categoryName}
       lng={lng}
       messages={await getMessages(lng, 'common')}
-      worksLabel={(await getMessages(lng, 'nav')).works}
+      worksLabel={worksLabel}
       body={fileData.content.trim() ? <ReactMarkdown>{fileData.content}</ReactMarkdown> : undefined}
     />
+    </>
   );
 };
 

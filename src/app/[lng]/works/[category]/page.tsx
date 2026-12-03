@@ -15,6 +15,7 @@ import {
   getCategoryFileNames,
 } from '@/utils/data-utils';
 import { localeHref, pageAlternates, stripExt } from '@/lib/utils';
+import { JsonLd, PERSON_ID, abs, breadcrumbs } from '@/lib/json-ld';
 
 interface Props {
   params: Promise<{ lng: string; category: string }>;
@@ -29,8 +30,9 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   // eslint-disable-next-line react-hooks/rules-of-hooks
   const { t } = await useTranslation(lng, 'works');
   return {
-    title: `Victor Alaluf Art - ${capitalize(name)}`,
+    title: capitalize(name),
     description: `${capitalize(name)} - Victor Alaluf. ${t('intro')}`,
+    openGraph: { images: [`/images/categories/${category}/${category}-top.jpg`] },
     alternates: pageAlternates(lng, `/works/${category}`),
   };
 }
@@ -55,9 +57,37 @@ export default async function CategoryPage({ params }: Props) {
   );
 
   const name = capitalize(categoryData.name);
+  const pageUrl = abs(localeHref(lng, `/works/${category}`));
+  const ld = {
+    '@context': 'https://schema.org',
+    '@graph': [
+      {
+        '@type': 'CollectionPage',
+        '@id': pageUrl,
+        url: pageUrl,
+        name: `${name} – Victor Alaluf`,
+        inLanguage: lng,
+        author: { '@id': PERSON_ID },
+        mainEntity: {
+          '@type': 'ItemList',
+          itemListElement: artworks.map((a, i) => ({
+            '@type': 'ListItem',
+            position: i + 1,
+            url: abs(localeHref(lng, `/works/${a.categorySlug}/${a.slug}/${stripExt(a.images.split('/')[0])}`)),
+            name: a.title,
+          })),
+        },
+      },
+      breadcrumbs(lng, [
+        [t('title'), '/works'],
+        [name, `/works/${category}`],
+      ]),
+    ],
+  };
 
   return (
     <>
+      <JsonLd data={ld} />
       <section className="relative -mt-(--header-height) h-[55svh] min-h-80 overflow-hidden bg-neutral-900 md:h-[62svh]">
         <Image
           src={heroSrc}
