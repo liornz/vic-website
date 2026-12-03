@@ -42,7 +42,8 @@ const SingleDestinationPage: React.FC<Props> = async (props) => {
 
   const fileData = getFileData(category, lng, artworkIdentifier);
   const imagesArray = fileData.images.split('/');
-  // /works/x/slug (no image) → first image.
+  // /works/x/slug (no image) → first image. next.config redirects() normally handles this
+  // first (keeping the query string); this is the fallback.
   if (artwork.length === 1) redirect(localeHref(lng, `/works/${category}/${artworkIdentifier}/${stripExt(imagesArray[0])}`));
 
   const imagePropsArray = await Promise.all(
