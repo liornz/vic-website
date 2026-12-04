@@ -12,12 +12,25 @@ cv:
       - { year: 2007, text: "Excellence Scholarship – City of Haifa – Fund in honor of Colonel Beno Fishbuch" }
   - title: Biennial
     entries:
+      - { year: 2017, text: "Florence Biennale – International Biennial of Contemporary Art – Florence, Italy" }
+      - { year: 2017, text: "Cerveira Art Biennial – Vila Nova de Cerveira, Portugal" }
       - { year: 2016, text: "BACOS – Bienal Internacional de Arte Contemporáneo Emergente Eve-Maria Zimmermann – San Miguel de Abona, Tenerife, Spain" }
       - { year: 2016, text: "Santorini Art Biennale – Santorini, Greece" }
       - { year: 2015, text: "“Omboyere – Bienal Misionera de Arte 2015” – Posadas, Misiones, Argentina" }
       - { year: 2008, text: "The Biennial for Young Artists – Ramat HaSharon, Israel" }
   - title: Exhibitions
     entries:
+      - { year: 2026, text: "Frankfurt World Design City – Frankfurt, Germany" }
+      - { year: 2025, text: "El Mirador Proyecto Artístico – Palma de Mallorca, Spain" }
+      - { year: 2024, text: "Overlapping Territories – Consulate of Argentina – Frankfurt, Germany" }
+      - { year: 2024, text: "Experimentale Filme in den Studios ID – Gisela Freier Kunstraum – Berlin, Germany" }
+      - { year: 2023, text: "Lange Nacht der Bilder – Berlin, Germany" }
+      - { year: 2019, text: "What Lies Beneath – Kulturschöpfer Gallery – Berlin, Germany" }
+      - { year: 2019, text: "Art Kreuzberg 10 – El Almacén de Fausto – Berlin, Germany" }
+      - { year: 2018, text: "Art Kreuzberg 9 – El Almacén de Fausto – Berlin, Germany" }
+      - { year: 2018, text: "Deadly Beauty – El Almacén de Fausto – Berlin, Germany" }
+      - { year: 2017, text: "Florence Biennale – International Biennial of Contemporary Art – Florence, Italy" }
+      - { year: 2017, text: "Cerveira Art Biennial – Vila Nova de Cerveira, Portugal" }
       - { year: 2017, text: "BIAEMX – International Art Biennial El Escarabajo – Mexico" }
       - { year: 2017, text: "Oblivion – MPG Art – Vittoria, Italy" }
       - { year: 2017, text: "Fomenar – Arte Borgo Gallery – Rome, Italy" }
