@@ -20,7 +20,7 @@ cv:
       - { year: 2008, text: "The Biennial for Young Artists – Ramat HaSharon, Israel" }
   - title: Exposiciones
     entries:
-      - { year: 2026, text: "Frankfurt World Design City – Fráncfort, Alemania" }
+      - { year: 2026, text: "Frankfurt World Design City – Fráncfort y Bad Soden, Alemania" }
       - { year: 2025, text: "El Mirador Proyecto Artístico – Palma de Mallorca, España" }
       - { year: 2024, text: "Overlapping Territories – Consulado de Argentina – Fráncfort, Alemania" }
       - { year: 2024, text: "Experimentale Filme in den Studios ID – Gisela Freier Kunstraum – Berlín, Alemania" }
