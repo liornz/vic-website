@@ -16,5 +16,11 @@
   "mainNav": "Navegación principal",
   "skipToContent": "Saltar al contenido",
   "share": "Compartir",
-  "linkCopied": "Enlace copiado"
+  "linkCopied": "Enlace copiado",
+  "shareVia": "Compartir…",
+  "copyLink": "Copiar enlace",
+  "qrCode": "Código QR",
+  "qrHint": "Escanea para abrir esta página",
+  "download": "Descargar",
+  "close": "Cerrar"
 }

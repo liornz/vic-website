@@ -174,7 +174,16 @@ export default function SiteHeader({ lng, categories, messages }: Props) {
         </div>
 
         {/* Mobile */}
-        <ShareButton label={t('share')} copiedLabel={t('linkCopied')} className={cn('ml-auto md:hidden', overHero && 'text-white hover:bg-white/10 hover:text-white')} />
+        <ShareButton
+          labels={{
+            share: t('share'),
+            shareVia: t('shareVia'),
+            copyLink: t('copyLink'),
+            copied: t('linkCopied'),
+            qrCode: t('qrCode'),
+            qr: { title: t('qrCode'), hint: t('qrHint'), download: t('download'), close: t('close') },
+          }}
+          className={cn('ml-auto md:hidden', overHero && 'text-white hover:bg-white/10 hover:text-white')} />
         <Sheet open={menuOpen} onOpenChange={setMenuOpen}>
           <SheetTrigger asChild>
             <Button
