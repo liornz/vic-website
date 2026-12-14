@@ -2,7 +2,7 @@
 
 import * as React from 'react';
 import dynamic from 'next/dynamic';
-import Image from 'next/image';
+import Picture from '@/components/ui/picture';
 import useEmblaCarousel from 'embla-carousel-react';
 import { ChevronLeftIcon, ChevronRightIcon, Maximize2Icon } from 'lucide-react';
 import { cn } from '@/lib/utils';
@@ -140,7 +140,7 @@ export default function ArtworkGallery({ images, initialIndex, alt, labels, onSe
                   tabIndex={-1}
                   className="absolute inset-0 cursor-zoom-in focus-visible:outline-none"
                 >
-                  <Image
+                  <Picture
                     src={img.src}
                     width={img.width}
                     height={img.height}
@@ -214,7 +214,7 @@ export default function ArtworkGallery({ images, initialIndex, alt, labels, onSe
                       active ? 'opacity-100 ring-2 ring-brand' : 'opacity-55 hover:opacity-100'
                     )}
                   >
-                    <Image
+                    <Picture
                       src={img.src}
                       alt=""
                       fill

@@ -1,5 +1,5 @@
 import type { Metadata } from 'next';
-import Image from 'next/image';
+import Picture from '@/components/ui/picture';
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
 import { ArrowLeftIcon, ArrowUpRightIcon } from 'lucide-react';
@@ -67,7 +67,7 @@ export default async function PressArticleViewer({ params }: Props) {
         />
       ) : (
         <div className="mx-auto max-w-5xl px-4 py-8 sm:px-6 lg:px-8">
-          <Image src={item.src} alt={title} width={2000} height={1428} className="h-auto w-full" />
+          <Picture src={item.src} alt={title} width={2000} height={1428} className="h-auto w-full" />
         </div>
       )}
     </div>

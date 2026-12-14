@@ -48,7 +48,7 @@ const runtimeCaching: RuntimeCaching[] = [
     handler: new StaleWhileRevalidate({ cacheName: 'static-font-assets', plugins: [expiration(4, 7 * DAY)] }),
   },
   {
-    matcher: /\.(?:jpg|jpeg|gif|png|svg|ico|webp)$/i,
+    matcher: /\.(?:jpg|jpeg|gif|png|svg|ico|webp|avif)$/i,
     handler: new StaleWhileRevalidate({ cacheName: 'static-image-assets', plugins: [expiration(64, DAY)] }),
   },
   {

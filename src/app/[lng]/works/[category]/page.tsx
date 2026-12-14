@@ -1,5 +1,5 @@
 import { Metadata } from 'next';
-import Image from 'next/image';
+import Picture from '@/components/ui/picture';
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
 import path from 'node:path';
@@ -89,7 +89,7 @@ export default async function CategoryPage({ params }: Props) {
     <>
       <JsonLd data={ld} />
       <section className="relative -mt-(--header-height) h-[55svh] min-h-80 overflow-hidden bg-neutral-900 md:h-[62svh]">
-        <Image
+        <Picture
           src={heroSrc}
           alt=""
           fill
