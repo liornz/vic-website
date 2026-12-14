@@ -1,4 +1,4 @@
-import Image from 'next/image';
+import Picture from '@/components/ui/picture';
 import Link from 'next/link';
 import { cn } from '@/lib/utils';
 
@@ -44,7 +44,7 @@ export default function ArtCard({ href, image, title, meta = [], variant = 'artw
           href={href}
           className="group relative block aspect-4/3 overflow-hidden rounded-xl bg-muted focus-visible:ring-[3px] focus-visible:ring-ring/60 focus-visible:outline-none"
         >
-          <Image
+          <Picture
             src={image.src}
             alt=""
             fill
@@ -71,7 +71,7 @@ export default function ArtCard({ href, image, title, meta = [], variant = 'artw
         className="group block rounded-xl focus-visible:ring-[3px] focus-visible:ring-ring/60 focus-visible:ring-offset-4 focus-visible:ring-offset-background focus-visible:outline-none"
       >
         <span className="relative block aspect-4/3 overflow-hidden rounded-xl bg-muted">
-          <Image
+          <Picture
             src={image.src}
             alt={`${title} – Victor Alaluf`}
             fill

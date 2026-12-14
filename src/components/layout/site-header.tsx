@@ -1,7 +1,7 @@
 'use client';
 
 import * as React from 'react';
-import Image from 'next/image';
+import Picture from '@/components/ui/picture';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import { ArrowRightIcon, MenuIcon } from 'lucide-react';
@@ -132,7 +132,7 @@ export default function SiteHeader({ lng, categories, messages }: Props) {
                               className="group/cat flex items-center gap-3 rounded-lg p-2 transition-colors outline-none hover:bg-accent focus-visible:bg-accent data-active:bg-accent"
                             >
                               <span className="relative size-14 shrink-0 overflow-hidden rounded-md bg-muted">
-                                <Image
+                                <Picture
                                   src={categoryImage(c)}
                                   alt=""
                                   fill
@@ -231,7 +231,7 @@ export default function SiteHeader({ lng, categories, messages }: Props) {
                             active && 'ring-2 ring-brand ring-offset-2 ring-offset-background'
                           )}
                         >
-                          <Image
+                          <Picture
                             src={categoryImage(c)}
                             alt=""
                             fill
