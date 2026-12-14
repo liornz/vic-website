@@ -1,6 +1,5 @@
-import Image from 'next/image';
+import Picture from '@/components/ui/picture';
 import Link from 'next/link';
-import logo from '../../../public/images/logo/logo.png';
 import { cn, localeHref } from '@/lib/utils';
 
 type Props = {
@@ -21,13 +20,15 @@ export default function Brand({ lng, inverted, className, onClick }: Props) {
         className
       )}
     >
-      <Image
-        src={logo}
+      {/* Pre-resized AVIF/WebP (few KB) instead of the 771px PNG; not preloaded so it doesn't
+          compete with the page's main image. */}
+      <Picture
+        src="/images/logo/logo.png"
         alt=""
         width={53}
         height={53}
+        loading="eager"
         className={cn('size-13 transition-[filter] duration-300', !inverted && 'brightness-0')}
-        priority
       />
       <span
         className={cn(

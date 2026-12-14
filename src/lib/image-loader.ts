@@ -7,12 +7,15 @@
  */
 type LoaderProps = { src: string; width: number; quality?: number };
 
-/** URL of the pre-resized copy of a /images/... file at the given width. */
+/** Paths build-images.mjs pre-resizes: /images/... and /videos/... (video posters). */
+export const RESIZED = /^\/(images|videos)\//;
+
+/** URL of the pre-resized copy of a /images/... or /videos/... file at the given width. */
 export const resizedSrc = (src: string, width: number) =>
   encodeURI(`/_img${decodeURI(src).replace(/\.[^./]+$/, '')}-${width}.webp`);
 
 export default function imageLoader({ src, width }: LoaderProps) {
-  if (src.startsWith('/images/')) return resizedSrc(src, width);
+  if (RESIZED.test(src)) return resizedSrc(src, width);
   // Anything else (bundled imports such as the logo) is served as is; the query only keeps
   // each srcset entry distinct.
   return `${src}${src.includes('?') ? '&' : '?'}w=${width}`;

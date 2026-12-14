@@ -2,13 +2,14 @@
 
 import Image, { getImageProps, type ImageProps } from 'next/image';
 import { preload as preloadResource } from 'react-dom';
+import { RESIZED } from '@/lib/image-loader';
 
 // next/image with an AVIF <source> in front: browsers that support AVIF take it, the rest
 // fall back to the <img>'s WebP srcset. Both are pre-built by scripts/build-images.mjs.
 // Wrapping (instead of getImageProps alone) keeps next/image's blur placeholder working.
 // Client component: the custom loader is a client module, so getImageProps must run here.
 export default function Picture({ preload, alt, ...props }: ImageProps) {
-  if (typeof props.src !== 'string' || !props.src.startsWith('/images/')) {
+  if (typeof props.src !== 'string' || !RESIZED.test(props.src)) {
     return <Image alt={alt} preload={preload} {...props} />;
   }
 

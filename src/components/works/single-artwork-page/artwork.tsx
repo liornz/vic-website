@@ -75,7 +75,7 @@ export default function Artwork({ artwork, images, initialIndex, categoryName, l
           {artwork.title}
         </h1>
         {currentName && (
-          <p className="mt-1 mb-0 font-serif text-xl text-muted-foreground italic sm:text-2xl">{currentName}</p>
+          <p className="mt-1 mb-0 font-serif-italic text-xl text-muted-foreground italic sm:text-2xl">{currentName}</p>
         )}
       </header>
 

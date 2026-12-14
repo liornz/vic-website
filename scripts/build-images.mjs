@@ -1,4 +1,4 @@
-// Pre-resizes every image in public/images to AVIF + WebP at the widths next/image asks for
+// Pre-resizes every image in public/images (and public/videos posters) to AVIF + WebP at the widths next/image asks for
 // (image-sizes.json), so the site never uses Vercel's paid Image Optimization.
 // Output: public/_img/images/<path>-<width>.{avif,webp} (see src/lib/image-loader.ts and
 // src/components/ui/picture.tsx: browsers pick AVIF, WebP is the fallback).
@@ -35,8 +35,13 @@ const walk = (dir) =>
 
 const outName = (rel, w, ext) => `${rel.replace(/\.[^./]+$/, '')}-${w}.${ext}`;
 
-// PWA icons are served as is, never through next/image.
-const files = walk(SRC).filter((f) => !path.relative(SRC, f).startsWith(`icons${path.sep}`));
+// PWA icons are served as is, never through next/image. Video posters (public/videos) are paths
+// relative to SRC too ("../videos/…"), so they land in public/_img/videos and the cache keys of
+// existing images stay the same.
+const files = [
+  ...walk(SRC).filter((f) => !path.relative(SRC, f).startsWith(`icons${path.sep}`)),
+  ...walk(path.join('public', 'videos')),
+];
 const seen = new Map();
 for (const f of files) {
   const key = outName(path.relative(SRC, f), 0, '');
