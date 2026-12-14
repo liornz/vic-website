@@ -116,7 +116,7 @@ export default function SiteHeader({ lng, categories, messages }: Props) {
         <Brand lng={lng} inverted={overHero} />
 
         {/* Desktop */}
-        <div className="hidden items-center gap-6 md:flex">
+        <div className="hidden items-center gap-4 md:ml-auto md:flex lg:gap-6">
           <NavigationMenu aria-label={t('mainNav')}>
             <NavigationMenuList>
               <NavigationMenuItem>
@@ -169,12 +169,23 @@ export default function SiteHeader({ lng, categories, messages }: Props) {
               ))}
             </NavigationMenuList>
           </NavigationMenu>
-          <span aria-hidden className={cn('h-5 w-px', overHero ? 'bg-white/30' : 'bg-border')} />
+          <span aria-hidden className={cn('hidden h-5 w-px lg:block', overHero ? 'bg-white/30' : 'bg-border')} />
           <LanguageSwitcher lng={lng} label={t('language')} inverted={overHero} />
         </div>
 
+        {/* All screens */}
+        <ShareButton
+          labels={{
+            share: t('share'),
+            shareVia: t('shareVia'),
+            copyLink: t('copyLink'),
+            copied: t('linkCopied'),
+            qrCode: t('qrCode'),
+            qr: { title: t('qrCode'), hint: t('qrHint'), download: t('download'), close: t('close') },
+          }}
+          className={cn('ml-auto md:-mr-2 md:ml-1 lg:ml-3', overHero && 'text-white hover:bg-white/10 hover:text-white')} />
+
         {/* Mobile */}
-        <ShareButton label={t('share')} copiedLabel={t('linkCopied')} className={cn('ml-auto md:hidden', overHero && 'text-white hover:bg-white/10 hover:text-white')} />
         <Sheet open={menuOpen} onOpenChange={setMenuOpen}>
           <SheetTrigger asChild>
             <Button
