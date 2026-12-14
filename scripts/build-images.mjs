@@ -10,12 +10,13 @@ import path from 'node:path';
 import sharp from 'sharp';
 
 const VERSION = 2; // bump to force a full rebuild (e.g. after changing encoder settings)
-// AVIF q50 ≈ WebP q75 visually, ~35% smaller (checked on plaster/ink/installation photos).
+// AVIF q50 ≈ WebP q75 visually, ~30% smaller (checked on plaster/ink/installation photos).
+// effort 2: ~8× faster than the default 4 at the same size/look; Vercel Hobby builds on 2 cores.
 const FORMATS = [
   { ext: 'webp', encode: (s) => s.webp({ quality: 75 }) },
-  { ext: 'avif', encode: (s) => s.avif({ quality: 50 }) },
+  { ext: 'avif', encode: (s) => s.avif({ quality: 50, effort: 2 }) },
 ];
-const SETTINGS = 'webp75|avif50';
+const SETTINGS = 'webp75|avif50e2';
 const SRC = path.join('public', 'images');
 const OUT = path.join('public', '_img', 'images');
 const CACHE = path.join('.next', 'cache', 'vic-img');
