@@ -24,9 +24,19 @@ const inter = Inter({ subsets: ['latin'], variable: '--font-inter', display: 'sw
 const cormorant = Cormorant_Garamond({
     subsets: ['latin'],
     weight: ['400', '500'],
-    style: ['normal', 'italic'],
+    style: 'normal',
     variable: '--font-cormorant',
     display: 'swap',
+});
+// Italic only shows in the artwork subtitle: own family, not preloaded, so it doesn't compete
+// with the page's main image on first load.
+const cormorantItalic = Cormorant_Garamond({
+    subsets: ['latin'],
+    weight: ['400', '500'],
+    style: 'italic',
+    variable: '--font-cormorant-italic',
+    display: 'swap',
+    preload: false,
 });
 
 export async function generateMetadata({ params }: { params: Promise<{ lng: string }> }): Promise<Metadata> {
@@ -102,7 +112,7 @@ export default async function RootLayout({ children, params }: RootLayoutProps) 
         ],
     };
     return (
-        <html lang={lng} dir={dir(lng)} className={`${inter.variable} ${cormorant.variable}`}>
+        <html lang={lng} dir={dir(lng)} className={`${inter.variable} ${cormorant.variable} ${cormorantItalic.variable}`}>
             <body className="flex min-h-dvh flex-col">
                 <SerwistProvider>
                     <a

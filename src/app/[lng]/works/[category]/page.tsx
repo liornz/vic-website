@@ -127,7 +127,7 @@ export default async function CategoryPage({ params }: Props) {
 
       <div className="mx-auto max-w-7xl px-4 pt-12 pb-24 sm:px-6 lg:px-8 lg:pt-16">
         <ArtGrid>
-          {cards.map(({ artwork, image }, i) => (
+          {cards.map(({ artwork, image }) => (
             <ArtCard
               key={artwork.slug}
               href={localeHref(
@@ -137,7 +137,6 @@ export default async function CategoryPage({ params }: Props) {
               image={image}
               title={artwork.title}
               meta={[artwork.materials, artwork.measurements]}
-              priority={i < 3}
             />
           ))}
         </ArtGrid>
