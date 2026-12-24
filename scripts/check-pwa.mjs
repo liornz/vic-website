@@ -134,7 +134,7 @@ async function main() {
     await page.goto('/en');
     await sleep(2000);
     const keys = await page.evaluate(`caches.keys()`);
-    check('runtime caches populated', ['pages', 'others', 'next-image'].every((k) => keys.includes(k)), keys.join(', '));
+    check('runtime caches populated', ['pages', 'others', 'static-image-assets'].every((k) => keys.includes(k)), keys.join(', '));
     // RSC prefetches overflow `others`; expiry must actually remove them (Vary headers).
     const othersCount = await waitFor(
       () => page.evaluate(`caches.open('others').then(c => c.keys()).then(k => k.length <= 32 && k.length)`),
@@ -155,7 +155,7 @@ async function main() {
     });
 
     await page.goto('/en');
-    check('offline: visited /en loads', (await page.evaluate(bodyText)).includes('ABOUT ME'));
+    check('offline: visited /en loads', /about me/i.test(await page.evaluate(bodyText)));
     const offlineVideo = await page.evaluate(videoPlays);
     check('offline: home video plays', offlineVideo.found && offlineVideo.advanced, JSON.stringify(offlineVideo));
 
